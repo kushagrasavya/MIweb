@@ -53,7 +53,7 @@ function ReportContent() {
       <div className="kpi"><strong>11.0%</strong><span>combined share of the two lowest-ranked categories</span></div>
     </div>
     <section id="filings" aria-labelledby="filings-heading">
-      <h2 id="filings-heading">FMCG Category-Wise Patent Filings (10 yrs..2016–2026)</h2>
+      <h2 id="filings-heading">FMCG Category: Patent Filings (10 yrs..2016–2026)</h2>
       <p className="lede">Each bar shows a category’s share of total patent filings across the six FMCG categories studied, rounded to one decimal place.</p>
       <figure className="plot">
         <figcaption>Six FMCG categories, 2016–2026</figcaption>
