@@ -1,35 +1,36 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { setupReport } from "./fmcgReportEffects";
+import reportStyles from "./fmcgReportStyles";
 import "./FmcgPatentCaseStudy.css";
 const categories = [{name:"Home care",share:14.3},{name:"Oral care",share:12.9},{name:"Hair care",share:10.3},{name:"Odor control (home care)",share:6.2},{name:"Deodorant",share:4.8}];
 const contacts = {
  email: {href:"mailto:storm@minervainnov.com",label:"storm@minervainnov.com",help:"Scan to compose an email, or select the email address.",image:"/images/fmcg/qr-email.svg",caption:"Scan to email Minnerva"},
  phone: {href:"tel:+918320262013",label:"+91 8320 262 013",help:"Scan to open your dialer, or select the phone number.",image:"/images/fmcg/qr-phone.svg",caption:"Scan to call Minnerva"}
 };
-export default function FmcgPatentCaseStudy() {
+function ReportContent() {
  const root = useRef(null);
  const [selected,setSelected] = useState(categories[0]);
  const [contactMethod,setContactMethod] = useState("email");
- const [motionOff,setMotionOff] = useState(false);
+
  const contact = contacts[contactMethod];
+ useEffect(() => setupReport(root.current), []);
  useEffect(() => {
-  window.scrollTo(0,0);
-  const oldTitle = document.title;
-  document.title = "FMCG Patent Filings, 2016–2026 | Minnerva";
-  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const syncMotion = () => setMotionOff(preference.matches);
-  syncMotion(); preference.addEventListener("change",syncMotion);
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-   if(entry.isIntersecting) {entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
-  }), {threshold:0.12});
-  root.current.querySelectorAll(".kpi, section > h2, .plot, .compare, .split, .leadership").forEach(el => observer.observe(el));
-  return () => {observer.disconnect();preference.removeEventListener("change",syncMotion);document.title=oldTitle;};
- },[]);
- return <div ref={root} id="top" className={`fmcg-case-study${motionOff ? " motion-off" : ""}`} data-testid="case-study-fmcg-patent-landscape">
- <div className="wrap report-navigation"><Link to="/#stories">All stories</Link><nav aria-label="Article sections"><a href="#filings">Filing data</a><a href="#patterns">Key takeaways</a><a href="#rd-decisions">What’s next</a></nav><button type="button" className="motion-toggle" aria-pressed={motionOff} onClick={() => setMotionOff(value => !value)}>{motionOff ? "Enable animations" : "Pause animations"}</button></div>
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const animation = root.current.querySelector(".result").animate([{opacity:.35,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:350,easing:"ease-out"});
+  return () => animation.cancel();
+ }, [selected]);
+ return <div ref={root} id="top" className="fmcg-case-study" data-testid="case-study-fmcg-patent-landscape">
+ <style>{reportStyles}</style>
+<header className="mast"><div className="read-progress" aria-hidden="true"></div>
+  <div className="wrap mast-content">
+    <a className="logo brand-logo" href="#top" aria-label="Minnerva home"><img src="/images/fmcg/brand.png" alt="Minnerva Innov — Creating new possibilities" width="2284" height="991" /></a>
+    <nav aria-label="Article sections"><a href="#filings">Filing data</a><a href="#patterns">Key takeaways</a><a href="#rd-decisions">What&#8217;s next</a></nav>
+  </div>
+</header>
 
 
-<div className="wrap">
+<main className="wrap">
   <article>
     <header className="hero">
       <div className="hero-vectors" aria-hidden="true">
@@ -113,13 +114,13 @@ export default function FmcgPatentCaseStudy() {
 <div className="visually-hidden" aria-live="polite" aria-atomic="true"><strong id="compare-shares">{selected.share.toFixed(1)}% vs. 51.5%</strong><p id="compare-copy">{selected.name} accounted for {selected.share.toFixed(1)}% of filings compared with 51.5% for skin and body care.</p></div>
 </div>
     </section>
-    
+
     <section id="rd-decisions" className="leadership" aria-labelledby="leadership-heading">
       <div className="contact-cta-copy">
 <p className="contact-eyebrow">LET’S TALK INNOVATION</p>
 <h2 id="leadership-heading">What do you want to see next?</h2>
 <p className="contact-intro">Share your questions or tell us which category you’d like to explore. Choose how you’d like to get in touch.</p>
-<div className="contact-methods" role="group" aria-label="Choose contact method">{Object.keys(contacts).map(method => <button type="button" className="contact-method" key={method} aria-pressed={contactMethod === method} onClick={() => setContactMethod(method)}>{method === 'email' ? 'Email us' : 'Call us'}</button>)}</div><div className="contact-details" aria-live="polite"><a href={contact.href}>{contact.label}</a><p id="contact-help">{contact.help}</p></div></div><figure className="contact-qr-card"><div className="contact-qr-surface"><img src={contact.image} alt={contact.caption} width="232" height="232" /></div><figcaption>{contact.caption}</figcaption><span className="contact-qr-note">Open your phone’s camera and scan</span></figure><div className="insight-character" aria-hidden="true"><svg viewBox="0 0 240 280" fill="none">
+<div className="contact-methods" role="group" aria-label="Choose contact method">{Object.keys(contacts).map(method => <button type="button" className="contact-method" key={method} aria-pressed={contactMethod === method} onClick={() => setContactMethod(method)}>{method === 'email' ? 'Email us' : 'Call us'}</button>)}</div><div className="contact-details" aria-live="polite"><a id="contact-direct" href={contact.href}>{contact.label}</a><p id="contact-help">{contact.help}</p></div></div><figure className="contact-qr-card"><div className="contact-qr-surface"><img id={`contact-qr-${contactMethod}`} src={contact.image} alt={contact.caption} width="232" height="232" /></div><figcaption id="contact-qr-caption">{contact.caption}</figcaption><span className="contact-qr-note">Open your phone’s camera and scan</span></figure><div className="insight-character" aria-hidden="true"><svg viewBox="0 0 240 280" fill="none">
 <defs><linearGradient id="bot-shell" x1="55" y1="65" x2="190" y2="210" gradientUnits="userSpaceOnUse"><stop stopColor="#dbf7ff"></stop><stop offset=".45" stopColor="#70c7e0"></stop><stop offset="1" stopColor="#28728d"></stop></linearGradient><linearGradient id="bot-glass"><stop stopColor="#394e5b"></stop><stop offset="1" stopColor="#202a32"></stop></linearGradient></defs>
 <ellipse cx="120" cy="256" rx="68" ry="12" fill="#15191e" opacity=".2"></ellipse>
 <path d="M80 195 72 232M154 195l14 37" stroke="#5296b0" strokeWidth="20" strokeLinecap="round"></path>
@@ -137,8 +138,47 @@ export default function FmcgPatentCaseStudy() {
 </svg></div>
     </section>
   </article>
-</div>
+</main>
+<footer className="site-footer">
+ <div className="wrap footer-grid"><div className="footer-brand">
+   <a className="logo brand-logo" href="#top" aria-label="Minnerva home"><img src="/images/fmcg/brand.png" alt="Minnerva Innov — Creating new possibilities" width="2284" height="991" /></a>
+   <p className="footer-tagline">Creating new possibilities.</p>
+
+  </div><div className="footer-navigation">
+   <h2>Explore the report</h2>
+   <nav aria-label="Footer navigation">
+    <a href="#filings">Filing data</a>
+    <a href="#patterns">Key takeaways</a>
+    <a href="#rd-decisions">What&#8217;s next</a>
+   </nav>
+  </div><div className="footer-research">
+   <h2>About this research</h2>
+   <p>Six FMCG categories. Filing period: 2016–2026.</p>
+   <p>Source: Minnerva Internal Research.</p>
+   <p className="footer-note">Explore FMCG patent filing patterns with Minnerva’s research and interactive category comparisons.</p>
+  </div><div className="footer-contact">
+   <h2>Get in touch</h2>
+   <a className="contact-link" href="mailto:storm@minervainnov.com">storm@minervainnov.com</a>
+   <a className="contact-link" href="tel:+918320262013">+91 8320 262 013</a>
+   <address>D2-1501, The Meadows, Adani Shantigram<br />Near Adani Corporate House<br />Ahmedabad, 382 421</address>
+  </div></div><div className="wrap footer-bottom">
+  <span>© 2026 Minnerva Innov</span>
+  <span>Innovation intelligence</span>
+  <a href="#top">Back to top</a>
+ </div>
+</footer>
 
 
 </div>;
+}
+
+// A shadow root preserves the source report's CSS and browser defaults while
+// keeping it a native React page with stateful comparisons and contact controls.
+export default function FmcgPatentCaseStudy() {
+ const host = useRef(null);
+ const [container, setContainer] = useState(null);
+ useLayoutEffect(() => {
+  setContainer(host.current.shadowRoot || host.current.attachShadow({mode:"open"}));
+ }, []);
+ return <div ref={host} className="fmcg-report-host">{container && createPortal(<ReportContent />, container)}</div>;
 }

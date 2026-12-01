@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from "sonner";
 
@@ -16,13 +16,12 @@ import ContactPage from "@/pages/ContactPage";
 
 import "@/App.css";
 
-function App() {
+function AppContent() {
+  const isReport = useLocation().pathname === "/case/fmcg-patent-landscape";
   return (
     <div className="App">
-      <BrowserRouter>
-        <CustomCursor />
-        <NoiseOverlay />
-        <Navbar />
+
+        {!isReport && <><CustomCursor /><NoiseOverlay /><Navbar /></>}
         
         <main>
           <Routes>
@@ -34,7 +33,7 @@ function App() {
           </Routes>
         </main>
         
-        <Footer />
+        {!isReport && <Footer />}
         
         <Toaster
           position="bottom-center"
@@ -47,7 +46,7 @@ function App() {
             },
           }}
         />
-      </BrowserRouter>
+
       
       {/* Vercel Web Analytics Component */}
       <Analytics />
@@ -55,4 +54,6 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return <BrowserRouter><AppContent /></BrowserRouter>;
+}
