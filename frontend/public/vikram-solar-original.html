@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Challenge | InGenuityX × Vikram Solar</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --orange: #f37021;
+  --dark: #080808;
+  --light: #f8f7f3;
+  --mid: #111111;
+  --muted: rgba(255,255,255,0.5);
+  --font: 'Outfit', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--dark); color:#fff; overflow-x:hidden; -webkit-font-smoothing: antialiased; }
+
+/* ─── KEYFRAMES ──────────────────────────────────────────── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes dotProg  { from { width:0%; } to { width:100%; } }
+@keyframes panIn    { from { transform:scale(1.08); } to { transform:scale(1); } }
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────── */
+.r  { opacity:0; transform:translateY(50px);   transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.rl { opacity:0; transform:translateX(-60px);  transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.rr { opacity:0; transform:translateX(60px);   transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.rs { opacity:0; transform:scale(.92);          transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.on { opacity:1 !important; transform:none !important; }
+.d1 { transition-delay:.12s; } .d2 { transition-delay:.24s; }
+.d3 { transition-delay:.36s; } .d4 { transition-delay:.48s; }
+.d5 { transition-delay:.6s;  }
+
+/* ─── UTILITIES ──────────────────────────────────────────── */
+.eye { font-size:.78rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:1.5rem; display:block; }
+.hed { font-size:clamp(1.9rem,3vw,3rem); font-weight:600; line-height:1.08; letter-spacing:-.8px; margin-bottom:1.5rem; }
+.sub { font-size:1.1rem; font-weight:300; color:var(--muted); line-height:1.6; max-width:480px; }
+
+.btn-p { display:inline-block; padding:.9rem 2rem; background:var(--orange); color:#fff; border:none; border-radius:50px; font:600 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:transform .25s, background .25s; }
+.btn-p:hover { transform:scale(1.03); background:#d65d18; }
+.btn-g { display:inline-block; padding:.9rem 2rem; background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.35); border-radius:50px; font:500 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:border-color .25s; }
+.btn-g:hover { border-color:#fff; }
+.btn-dk { display:inline-block; padding:.9rem 2rem; background:#fff; color:var(--dark); border:none; border-radius:50px; font:600 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:transform .25s; }
+.btn-dk:hover { transform:scale(1.03); background:#e8e8e8; }
+
+/* ─── NAV ────────────────────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:100;
+  padding:1.25rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(8,8,8,.92) 0%,transparent 100%);
+  animation:fadeIn 1s ease both;
+}
+.nav-logos { display:flex; align-items:center; gap:1.5rem; }
+/* InGenuityX SVG logo */
+.ix-logo { text-decoration:none; display:flex; align-items:center; gap:.5rem; }
+.div-x { font-size:.9rem; color:rgba(255,255,255,.3); font-weight:300; }
+/* Vikram Solar SVG logo */
+.vs-logo { display:flex; align-items:center; gap:.5rem; }
+.vs-wordmark { display:flex; flex-direction:column; }
+.vs-wordmark .vs-name { font-size:1.05rem; font-weight:700; color:#fff; letter-spacing:.5px; line-height:1; }
+.vs-wordmark .vs-name span { color:var(--orange); }
+.vs-wordmark .vs-tagline { font-size:.45rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:2px; }
+.nav-pill { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.15); padding:.32rem .9rem; border-radius:50px; }
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero { position:relative; width:100vw; height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+.hero-bg { position:absolute; inset:0; z-index:0; background:#111; }
+.ml { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
+.ml.on { opacity:1; }
+.ml img, .ml video { width:100%; height:100%; object-fit:cover; animation:panIn 8s ease forwards; }
+.hero-grad {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to top,rgba(8,8,8,1) 0%,rgba(8,8,8,.4) 45%,transparent 70%),
+              linear-gradient(to right,rgba(8,8,8,.65) 0%,transparent 55%);
+}
+.hero-body { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:0 4rem 5rem; max-width:900px; }
+.hero-eyebrow { font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:1.5rem; display:flex; align-items:center; gap:.6rem; animation:fadeUp .8s .3s ease both; }
+.hero-eyebrow::before { content:''; width:22px; height:1.5px; background:var(--orange); display:block; }
+.hw { position:relative; min-height:220px; display:flex; align-items:flex-end; margin-bottom:1.75rem; }
+.ch { position:absolute; bottom:0; left:0; font-size:clamp(1.6rem,2.8vw,3rem); font-weight:700; line-height:1.15; letter-spacing:-.8px; opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s ease; max-width:820px; }
+.ch.on { opacity:1; transform:translateY(0); }
+.hero-sub { font-size:1.05rem; font-weight:300; color:rgba(255,255,255,.75); max-width:480px; line-height:1.55; animation:fadeUp .9s .6s ease both; }
+.hero-ctrl { position:relative; z-index:2; padding:1.75rem 4rem; display:flex; align-items:center; justify-content:space-between; }
+.hero-ctas { display:flex; gap:1rem; align-items:center; }
+.dots { display:flex; align-items:center; gap:.5rem; }
+.dot { width:36px; height:2px; background:rgba(255,255,255,.2); cursor:pointer; position:relative; padding:8px 0; background-clip:content-box; overflow:hidden; }
+.dot-f { position:absolute; top:8px; left:0; height:2px; width:0%; background:var(--orange); }
+.dot.run .dot-f { animation:dotProg 6s linear forwards; }
+
+/* ─── STATS BAR ──────────────────────────────────────────── */
+.stats-bar { background:var(--orange); display:grid; grid-template-columns:repeat(4,1fr); padding:3rem 5rem; }
+.stat { text-align:center; }
+.stat-n { font-size:clamp(2rem,3vw,3rem); font-weight:700; line-height:1; letter-spacing:-1px; color:#fff; display:block; margin-bottom:.4rem; }
+.stat-l { font-size:.9rem; font-weight:400; color:rgba(255,255,255,.75); }
+
+/* ─── THEMES ─────────────────────────────────────────────── */
+.themes { background:var(--dark); }
+.themes-intro { display:grid; grid-template-columns:1fr 1fr; min-height:55vh; }
+.themes-intro-txt { padding:6rem 5rem; display:flex; flex-direction:column; justify-content:center; }
+.themes-intro-img { position:relative; overflow:hidden; }
+.themes-intro-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s ease; }
+.themes-intro-img:hover img { transform:scale(1.04); }
+
+.strip { display:grid; grid-template-columns:1fr 1fr; min-height:50vh; border-top:1px solid rgba(255,255,255,.06); }
+.strip.flip { direction:rtl; }
+.strip.flip > * { direction:ltr; }
+.simg { position:relative; overflow:hidden; }
+.simg img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s ease; }
+.strip:hover .simg img { transform:scale(1.04); }
+.simg-ov { position:absolute; inset:0; background:linear-gradient(135deg,rgba(243,112,33,.2) 0%,transparent 60%); }
+.scnt { padding:4.5rem 4rem; display:flex; flex-direction:column; justify-content:center; background:var(--mid); }
+.t-num { font-size:3rem; font-weight:700; color:rgba(255,255,255,.06); line-height:1; margin-bottom:.6rem; }
+.t-tag { font-size:.7rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:.75rem; }
+.t-ttl { font-size:clamp(1.4rem,2vw,2.2rem); font-weight:600; line-height:1.1; letter-spacing:-.3px; margin-bottom:1.25rem; }
+.t-q { font-size:1.05rem; font-weight:300; font-style:italic; color:var(--muted); line-height:1.55; border-left:2px solid var(--orange); padding-left:1.2rem; margin-bottom:1.5rem; }
+.t-lbl { font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.35); margin-bottom:.5rem; }
+.t-get { font-size:.95rem; color:rgba(255,255,255,.75); margin-bottom:1.25rem; }
+/* Expandable attack areas (Theme 3) */
+.t-detail { margin-top:.5rem; }
+.t-detail summary { font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.4); cursor:pointer; list-style:none; display:flex; align-items:center; gap:.5rem; }
+.t-detail summary::after { content:'↓'; transition:transform .3s; }
+.t-detail[open] summary::after { transform:rotate(180deg); }
+.t-detail-body { margin-top:1rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+.t-chip { font-size:.72rem; padding:.3rem .75rem; border-radius:20px; background:rgba(255,255,255,.06); color:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.1); }
+.t-note { font-size:.85rem; color:rgba(255,255,255,.45); margin-top:.75rem; font-style:italic; line-height:1.5; }
+
+/* ─── PHOTO BREAK ────────────────────────────────────────── */
+.pb { width:100%; height:50vh; overflow:hidden; position:relative; }
+.pb img { width:100%; height:100%; object-fit:cover; display:block; }
+.pb-ov { position:absolute; inset:0; background:rgba(8,8,8,.45); display:flex; align-items:center; justify-content:center; }
+.pb-txt { font-size:clamp(1.5rem,3vw,3rem); font-weight:700; letter-spacing:-1px; text-align:center; max-width:800px; padding:0 2rem; line-height:1.15; }
+
+/* ─── PROCESS ────────────────────────────────────────────── */
+.process { background:var(--light); color:var(--dark); padding:7rem 5rem; }
+.proc-hd { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:4rem; gap:2rem; flex-wrap:wrap; }
+.proc-hd .eye { color:var(--orange); }
+.proc-hd .hed { color:var(--dark); margin-bottom:0; }
+.sprint { font-size:1.4rem; font-weight:700; color:var(--orange); border:2px solid var(--orange); padding:.6rem 1.75rem; border-radius:50px; white-space:nowrap; }
+.steps { display:grid; grid-template-columns:repeat(5,1fr); border-top:2px solid rgba(0,0,0,.12); }
+.step { padding:2.5rem 2rem 2rem 0; position:relative; }
+.step::before { content:''; position:absolute; top:-6px; left:0; width:10px; height:10px; border-radius:50%; background:var(--orange); }
+.step-wk { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--orange); margin-bottom:.6rem; }
+.step-tt { font-size:1.25rem; font-weight:700; letter-spacing:-.3px; margin-bottom:.4rem; color:var(--dark); }
+.step-bd { font-size:.9rem; color:rgba(0,0,0,.55); line-height:1.5; }
+.roles { display:grid; grid-template-columns:repeat(3,1fr); gap:3rem; margin-top:5rem; padding-top:3.5rem; border-top:1px solid rgba(0,0,0,.1); }
+.role h4 { font-size:1.15rem; font-weight:700; margin-bottom:1.15rem; color:var(--dark); display:flex; align-items:center; gap:.65rem; }
+.ri { width:28px; height:28px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.role ul { list-style:none; }
+.role li { font-size:.9rem; color:rgba(0,0,0,.6); padding:.5rem 0; border-bottom:1px solid rgba(0,0,0,.06); display:flex; align-items:flex-start; gap:.6rem; }
+.role li::before { content:'→'; color:var(--orange); flex-shrink:0; }
+
+/* ─── MENTORSHIP ─────────────────────────────────────────── */
+.mentorship { background:var(--dark); display:grid; grid-template-columns:45% 55%; min-height:85vh; }
+.ment-content { padding:7rem 5rem; display:flex; flex-direction:column; justify-content:center; border-right:1px solid rgba(255,255,255,.06); }
+.ment-content .sub { color:var(--muted); margin-bottom:2.5rem; }
+.ment-pillars { display:flex; flex-direction:column; }
+.pillar { display:flex; align-items:flex-start; gap:1.25rem; padding:1.5rem 0; border-top:1px solid rgba(255,255,255,.07); }
+.pillar:last-child { border-bottom:1px solid rgba(255,255,255,.07); }
+.pillar-icon { width:40px; height:40px; border-radius:9px; background:rgba(243,112,33,.12); border:1px solid rgba(243,112,33,.25); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.pillar-icon svg { width:18px; height:18px; }
+.pillar-body h5 { font-size:1rem; font-weight:600; margin-bottom:.25rem; }
+.pillar-body p { font-size:.9rem; color:var(--muted); line-height:1.5; }
+.ment-visual { display:grid; grid-template-rows:1fr 1fr; overflow:hidden; }
+.ment-img { position:relative; overflow:hidden; }
+.ment-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 1s ease; }
+.ment-img:hover img { transform:scale(1.05); }
+.ment-img-cap { position:absolute; bottom:1.25rem; left:1.25rem; background:rgba(8,8,8,.7); backdrop-filter:blur(8px); padding:.4rem .9rem; border-radius:6px; font-size:.75rem; font-weight:600; color:#fff; letter-spacing:.05em; }
+
+/* ─── PEOPLE ─────────────────────────────────────────────── */
+.people { background:var(--light); color:var(--dark); padding:7rem 5rem; }
+.people .eye { color:var(--orange); }
+.people-intro { display:grid; grid-template-columns:1fr 1.5fr; gap:5rem; align-items:end; margin-bottom:4rem; }
+.people-intro .hed { color:var(--dark); }
+.people-intro .sub { color:rgba(0,0,0,.6); }
+.people-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.person-card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 24px rgba(0,0,0,.07); transition:transform .3s ease, box-shadow .3s ease; }
+.person-card:hover { transform:translateY(-5px); box-shadow:0 10px 36px rgba(0,0,0,.12); }
+.person-img { height:290px; overflow:hidden; }
+.person-img img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .7s ease; }
+.person-card:hover .person-img img { transform:scale(1.05); }
+.person-info { padding:1.5rem; }
+.person-name { font-size:1.2rem; font-weight:700; color:var(--dark); margin-bottom:.2rem; }
+.person-role { font-size:.8rem; color:var(--orange); font-weight:600; letter-spacing:.04em; margin-bottom:.65rem; }
+.person-note { font-size:.85rem; color:rgba(0,0,0,.55); line-height:1.5; }
+.person-tag { display:inline-block; margin-top:.65rem; font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; background:rgba(243,112,33,.1); color:var(--orange); padding:.25rem .7rem; border-radius:20px; }
+.proposed-tag { display:inline-block; margin-top:.65rem; font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; background:rgba(0,0,0,.05); color:rgba(0,0,0,.4); padding:.25rem .7rem; border-radius:20px; }
+
+/* ─── ABOUT VIKRAM ───────────────────────────────────────── */
+.av { display:grid; grid-template-columns:55% 45%; min-height:70vh; }
+.av-img { position:relative; overflow:hidden; }
+.av-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 1s ease; }
+.av:hover .av-img img { transform:scale(1.04); }
+.av-cnt { padding:7rem 5rem; background:var(--mid); display:flex; flex-direction:column; justify-content:center; }
+.av-cnt .hed { font-size:clamp(1.9rem,2.5vw,2.8rem); }
+.av-cnt p { font-size:1.05rem; font-weight:300; color:var(--muted); line-height:1.6; margin-bottom:1.25rem; max-width:400px; }
+
+/* ─── ABOUT INGENUITY ────────────────────────────────────── */
+.ai { display:grid; grid-template-columns:45% 55%; min-height:70vh; }
+.ai-cnt { padding:7rem 5rem; background:var(--light); color:var(--dark); display:flex; flex-direction:column; justify-content:center; }
+.ai-cnt .eye { color:var(--orange); }
+.ai-cnt .hed { color:var(--dark); font-size:clamp(1.9rem,2.5vw,2.8rem); }
+.ai-cnt p { font-size:1.05rem; font-weight:300; color:rgba(0,0,0,.6); line-height:1.6; margin-bottom:1.25rem; max-width:420px; }
+.flow { display:flex; flex-direction:column; gap:.65rem; margin-top:1.75rem; }
+.flow-s { display:flex; align-items:center; gap:.9rem; font-size:.95rem; font-weight:600; color:var(--dark); }
+.flow-s .n { width:32px; height:32px; border-radius:50%; background:var(--orange); color:#fff; font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.ai-img { position:relative; overflow:hidden; }
+.ai-img img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* ─── CLOSING CTA ────────────────────────────────────────── */
+.cta-section { background:#fff; color:var(--dark); display:grid; grid-template-columns:1fr 1fr; min-height:65vh; }
+.cta-left { position:relative; overflow:hidden; }
+.cta-left img { width:100%; height:100%; object-fit:cover; display:block; }
+.cta-left-ov { position:absolute; inset:0; background:linear-gradient(to right,rgba(8,8,8,.45) 0%,transparent 60%); }
+.cta-right { padding:7rem 5rem; display:flex; flex-direction:column; justify-content:center; gap:1.75rem; background:var(--dark); color:#fff; }
+.cta-right .hed { font-size:clamp(1.5rem,2.5vw,2.8rem); color:#fff; margin-bottom:0; }
+.cta-right .sub { color:var(--muted); }
+.cta-contacts { display:flex; flex-direction:column; gap:.9rem; }
+.cta-contact-item { display:flex; align-items:center; gap:.9rem; }
+.cta-contact-item span { font-size:.9rem; color:rgba(255,255,255,.45); }
+.cta-contact-item a { font-size:.95rem; font-weight:500; color:#fff; text-decoration:none; }
+.cta-contact-item a:hover { color:var(--orange); }
+.cta-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width:1200px) {
+  .people-grid { grid-template-columns:repeat(2,1fr); }
+  .people-intro { grid-template-columns:1fr; gap:2rem; }
+}
+@media (max-width:1024px) {
+  nav { padding:1rem 2rem; } .nav-pill { display:none; }
+  .strip,.strip.flip { grid-template-columns:1fr; direction:ltr; }
+  .simg { height:280px; }
+  .steps { grid-template-columns:1fr; border-top:none; border-left:2px solid rgba(0,0,0,.12); padding-left:2rem; }
+  .step::before { left:-2.4rem; top:1.4rem; }
+  .roles { grid-template-columns:1fr; }
+  .av,.ai,.mentorship,.cta-section { grid-template-columns:1fr; }
+  .av-img,.ai-img,.ment-visual,.cta-left { height:380px; }
+  .ment-visual { grid-template-rows:1fr; }
+  .themes-intro { grid-template-columns:1fr; }
+  .themes-intro-img { height:280px; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); }
+  .people-grid { grid-template-columns:1fr; max-width:380px; }
+}
+@media (max-width:768px) {
+  nav { padding:.9rem 1.5rem; }
+  .hero-body { padding:0 1.5rem 3.5rem; }
+  .hero-ctrl { padding:1.25rem 1.5rem; flex-direction:column; align-items:flex-start; gap:1.25rem; }
+  .dots { align-self:flex-end; }
+  .ch { font-size:clamp(1.25rem,5vw,1.8rem); line-height:1.2; }
+  .hw { min-height:200px; }
+  .themes-intro-txt,.scnt,.ment-content,.av-cnt,.ai-cnt { padding:3.5rem 2rem; }
+  .process,.people { padding:4.5rem 2rem; }
+  .cta-right { padding:4.5rem 2rem; }
+  .pb { height:38vh; }
+  .stats-bar { padding:2.5rem 2rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .r,.rl,.rr,.rs { transition:none !important; opacity:1 !important; transform:none !important; }
+  .ch,.ml { transition:none; }
+  .ml video { animation:none; }
+  .dot.run .dot-f { animation:none; width:100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <div class="nav-logos">
+
+    <!-- InGenuityX Logo (SVG recreation matching uploaded logo) -->
+    <a href="https://ingenuityx-frontend.vercel.app/" class="ix-logo" target="_blank" rel="noopener" aria-label="InGenuityX">
+      <svg width="140" height="38" viewBox="0 0 140 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- "InGenuity" text representation -->
+        <text x="0" y="24" font-family="Outfit, sans-serif" font-size="19" font-weight="300" fill="#ffffff" letter-spacing="-0.5">InGenuity</text>
+        <!-- Red underline -->
+        <line x1="0" y1="28" x2="96" y2="28" stroke="#d4453a" stroke-width="1.5"/>
+        <!-- Dash -->
+        <line x1="100" y1="18" x2="108" y2="18" stroke="#d4453a" stroke-width="2"/>
+        <!-- X compass mark: 4 arrow blades -->
+        <!-- Top-right blade -->
+        <path d="M127 6 L136 6 L136 15 L130 9 Z" fill="#d4453a"/>
+        <!-- Bottom-left blade -->
+        <path d="M113 24 L122 24 L122 33 L116 27 Z" fill="#d4453a" transform="rotate(180,117.5,28.5)"/>
+        <!-- Top-left blade -->
+        <path d="M113 6 L113 15 L122 6 Z" fill="#c0392b" opacity=".7"/>
+        <!-- Bottom-right blade -->
+        <path d="M127 33 L136 24 L136 33 Z" fill="#c0392b" opacity=".7"/>
+        <!-- Center X lines -->
+        <line x1="114" y1="7" x2="135" y2="32" stroke="#d4453a" stroke-width="1.5"/>
+        <line x1="135" y1="7" x2="114" y2="32" stroke="#d4453a" stroke-width="1.5"/>
+      </svg>
+    </a>
+
+    <span class="div-x">×</span>
+
+    <!-- Vikram Solar Logo (SVG recreation matching uploaded logo) -->
+    <div class="vs-logo" aria-label="Vikram Solar">
+      <!-- Pinwheel icon - 5 curved blades in red -->
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Blade 1 -->
+        <path d="M17 17 C17 17 10 14 9 8 C8.5 5 10 3 12 3 C15 3 18 7 17 17Z" fill="#c0392b"/>
+        <!-- Blade 2 -->
+        <path d="M17 17 C17 17 20 10 26 9 C29 8.5 31 10 31 12 C31 15 27 18 17 17Z" fill="#c0392b"/>
+        <!-- Blade 3 -->
+        <path d="M17 17 C17 17 24 20 25 26 C25.5 29 24 31 22 31 C19 31 16 27 17 17Z" fill="#c0392b"/>
+        <!-- Blade 4 -->
+        <path d="M17 17 C17 17 14 24 8 25 C5 25.5 3 24 3 22 C3 19 7 16 17 17Z" fill="#c0392b"/>
+        <!-- Center dot -->
+        <circle cx="17" cy="17" r="2.5" fill="#fff"/>
+      </svg>
+      <div class="vs-wordmark">
+        <span class="vs-name">vikram<span>solar</span></span>
+        <span class="vs-tagline">Creating Climate for Change</span>
+      </div>
+    </div>
+  </div>
+  <span class="nav-pill">Proposed Student Innovation Challenge</span>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="ml on" id="m0">
+      <video autoplay muted loop playsinline>
+        <source src="images/prep.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ml" id="m1">
+      <video autoplay muted loop playsinline>
+        <source src="images/preparation.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ml" id="m2">
+      <video autoplay muted loop playsinline>
+        <source src="images/collaborating.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <div class="hero-grad"></div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">InGenuityX × Vikram Solar</div>
+    <div class="hw" id="hw">
+      <h1 class="ch on" id="c0">Vikram Solar already leads<br>India's energy story. Now let<br>young India write the next chapter.</h1>
+      <h1 class="ch" id="c1">Don't just inspire Young India.<br>Put a real Vikram Solar question<br>in front of them.</h1>
+      <h1 class="ch" id="c2">If the next energy breakthrough<br>starts anywhere — it starts here.</h1>
+    </div>
+    <p class="hero-sub">A proposed six-week innovation challenge connecting Vikram Solar's real strategic questions with India's sharpest young minds.</p>
+  </div>
+
+  <div class="hero-ctrl">
+    <div class="hero-ctas">
+      <a href="#themes" class="btn-p">See the challenges</a>
+      <a href="#process" class="btn-g">How it works</a>
+    </div>
+    <div class="dots" id="dots">
+      <div class="dot run" data-i="0"><div class="dot-f"></div></div>
+      <div class="dot"    data-i="1"><div class="dot-f"></div></div>
+      <div class="dot"    data-i="2"><div class="dot-f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS BAR ══════════ -->
+<div class="stats-bar">
+  <div class="stat r"><span class="stat-n" data-target="3200">0</span><span class="stat-l">Students engaged</span></div>
+  <div class="stat r d2"><span class="stat-n" data-target="100">0</span><span class="stat-l">Teams shortlisted</span></div>
+  <div class="stat r d3"><span class="stat-n" data-target="12">0</span><span class="stat-l">Brand challenges run</span></div>
+  <div class="stat r d4"><span class="stat-n" data-target="6">0</span><span class="stat-l">Weeks, brief to showcase</span></div>
+</div>
+
+<!-- ══════════ THEMES ══════════ -->
+<section id="themes" class="themes">
+  <div class="themes-intro">
+    <div class="themes-intro-txt">
+      <p class="eye r">The Brief</p>
+      <h2 class="hed r d1">Four questions.<br>Real stakes.</h2>
+      <p class="sub r d2">Each territory is a live strategic question Vikram Solar faces. Participants pick one and build a credible answer.</p>
+    </div>
+    <div class="themes-intro-img rs">
+      <img src="images/image.jpg" alt="Students celebrating with trophies" loading="lazy">
+    </div>
+  </div>
+
+  <!-- THEME 01 — Factory After Next -->
+  <div class="strip">
+    <div class="simg rl">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1800&auto=format&fit=crop" alt="Factory AI manufacturing" loading="lazy">
+      <div class="simg-ov"></div>
+    </div>
+    <div class="scnt rr">
+      <div class="t-num">01</div>
+      <div class="t-tag">Operational Innovation</div>
+      <h3 class="t-ttl">Factory After Next</h3>
+      <p class="t-q">"How can AI and data make Vikram's manufacturing smarter as capacity scales to 10 GW and beyond — catching defects before they happen, predicting failures before they cost money?"</p>
+      <div class="t-lbl">Vikram gets</div>
+      <div class="t-get">Operational innovation + real pilot concepts</div>
+    </div>
+  </div>
+
+  <!-- THEME 02 — Beyond the Panel -->
+  <div class="strip flip">
+    <div class="simg rr">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1800&auto=format&fit=crop" alt="Solar storage beyond hardware" loading="lazy">
+      <div class="simg-ov"></div>
+    </div>
+    <div class="scnt rl">
+      <div class="t-num">02</div>
+      <div class="t-tag">Business Growth</div>
+      <h3 class="t-ttl">Beyond the Panel</h3>
+      <p class="t-q">"What happens when Vikram stops selling a product and starts selling an outcome — energy security, cost certainty, or climate credibility — for homes, SMEs, and institutions?"</p>
+      <div class="t-lbl">Vikram gets</div>
+      <div class="t-get">New businesses / growth options</div>
+    </div>
+  </div>
+
+  <!-- THEME 03 — Solar's Dirty Secret -->
+  <div class="strip">
+    <div class="simg rl">
+      <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1800&auto=format&fit=crop" alt="Solar circularity recycling" loading="lazy">
+      <div class="simg-ov"></div>
+    </div>
+    <div class="scnt rr">
+      <div class="t-num">03</div>
+      <div class="t-tag">Circularity + ESG</div>
+      <h3 class="t-ttl">Solar's Dirty Secret</h3>
+      <p class="t-q">"A solar module generates clean electricity for decades. But can we redesign its entire life — manufacture, packaging, installation, repair, reuse and end-of-life — so almost nothing becomes waste?"</p>
+      <div class="t-lbl">Vikram gets</div>
+      <div class="t-get">Circularity + technology + ESG leadership</div>
+      <details class="t-detail">
+        <summary>Areas to attack</summary>
+        <div class="t-detail-body">
+          <span class="t-chip">Manufacturing scrap</span>
+          <span class="t-chip">Silver/copper recovery</span>
+          <span class="t-chip">Glass recycling</span>
+          <span class="t-chip">Encapsulants</span>
+          <span class="t-chip">Module repair</span>
+          <span class="t-chip">Second life</span>
+          <span class="t-chip">Traceability</span>
+          <span class="t-chip">Low-carbon mfg.</span>
+          <span class="t-chip">Water</span>
+          <span class="t-chip">Packaging</span>
+        </div>
+        <p class="t-note">Vikram's group entity VSL Recycle Services may offer an interesting strategic bridge here.</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- THEME 04 — Solar for the Next Billion -->
+  <div class="strip flip">
+    <div class="simg rr">
+      <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?q=80&w=1800&auto=format&fit=crop" alt="Billion people solar impact" loading="lazy">
+      <div class="simg-ov"></div>
+    </div>
+    <div class="scnt rl">
+      <div class="t-num">04</div>
+      <div class="t-tag">National Impact</div>
+      <h3 class="t-ttl">Solar for the Next Billion</h3>
+      <p class="t-q">"What problem affecting 100 million Indians becomes solvable when cheap solar + storage + intelligence come together?"</p>
+      <div class="t-lbl">Vikram gets</div>
+      <div class="t-get">National impact + brand + Chairman legacy</div>
+      <p style="font-size:.85rem; color:rgba(255,255,255,.4); margin-top:.75rem; font-style:italic;">What happens when solar stops being infrastructure and becomes a problem-solving platform?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHOTO BREAK ══════════ -->
+<div class="pb rs">
+  <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?q=80&w=2400&auto=format&fit=crop&crop=center" alt="Energy landscape" loading="lazy">
+  <div class="pb-ov">
+    <p class="pb-txt r">Ideas worth building.<br>Outcomes worth sharing.</p>
+  </div>
+</div>
+
+<!-- ══════════ PROCESS ══════════ -->
+<section id="process" class="process">
+  <div class="proc-hd">
+    <div>
+      <p class="eye r">How It Works</p>
+      <h2 class="hed r d1">A six-week sprint.</h2>
+    </div>
+    <div class="sprint r d2">6 Weeks</div>
+  </div>
+
+  <div class="steps">
+    <div class="step r d1"><div class="step-wk">Week 1</div><div class="step-tt">Brief</div><p class="step-bd">Align and launch. Context shared, brief confirmed.</p></div>
+    <div class="step r d2"><div class="step-wk">Week 2</div><div class="step-tt">Research</div><p class="step-bd">Deep dive into the problem space.</p></div>
+    <div class="step r d3"><div class="step-wk">Weeks 3–4</div><div class="step-tt">Build</div><p class="step-bd">Concept development with mentor input.</p></div>
+    <div class="step r d4"><div class="step-wk">Week 5</div><div class="step-tt">Submit</div><p class="step-bd">Submissions close. Best work shortlisted.</p></div>
+    <div class="step r d5"><div class="step-wk">Week 6</div><div class="step-tt">Present</div><p class="step-bd">Finals presented to Vikram Solar leadership.</p></div>
+  </div>
+
+  <div class="roles">
+    <div class="role r d1">
+      <h4><div class="ri"><svg width="13" height="13" viewBox="0 0 14 14" fill="white"><path d="M7 0l2 5.5H14l-4.5 3.5L11 14 7 10.5 3 14l1.5-5L0 5.5h5z"/></svg></div>Vikram Solar</h4>
+      <ul>
+        <li>Align and approve the brief</li>
+        <li>Share brand context and assets</li>
+        <li>Nominate subject-matter experts</li>
+        <li>Review shortlisted work</li>
+      </ul>
+    </div>
+    <div class="role r d2">
+      <h4><div class="ri"><svg width="13" height="13" viewBox="0 0 14 14" fill="white"><path d="M7 0l2 5.5H14l-4.5 3.5L11 14 7 10.5 3 14l1.5-5L0 5.5h5z"/></svg></div>InGenuityX</h4>
+      <ul>
+        <li>Design the programme</li>
+        <li>Outreach and coordination</li>
+        <li>Submission management</li>
+        <li>Organise the showcase</li>
+      </ul>
+    </div>
+    <div class="role r d3">
+      <h4><div class="ri"><svg width="13" height="13" viewBox="0 0 14 14" fill="white"><path d="M7 0l2 5.5H14l-4.5 3.5L11 14 7 10.5 3 14l1.5-5L0 5.5h5z"/></svg></div>Participants</h4>
+      <ul>
+        <li>Research the brief</li>
+        <li>Develop viable concepts</li>
+        <li>Submit and present</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MENTORSHIP ══════════ -->
+<section id="mentorship" class="mentorship">
+  <div class="ment-content">
+    <p class="eye r">Your Role in the Room</p>
+    <h2 class="hed r d1">Mentorship.<br>Interaction.<br>Presentation.</h2>
+    <p class="sub r d2">This is where Vikram Solar steps in — not as a passive audience, but as the guiding force shaping what participants build.</p>
+    <div class="ment-pillars r d3">
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f37021" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="pillar-body"><h5>Mentorship</h5><p>You nominate the experts. We schedule two structured touchpoints.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f37021" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 12h8"/></svg></div>
+        <div class="pillar-body"><h5>Building</h5><p>Concepts are grounded in Vikram Solar's actual context — not hypotheticals.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f37021" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="pillar-body"><h5>Live Interaction</h5><p>A Q&A with domain experts in Week 3 gives you a first read on ideas forming.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f37021" stroke-width="2"><path d="M2 3h20v13H2z"/><path d="M8 21l4-5 4 5"/><path d="M12 16v5"/></svg></div>
+        <div class="pillar-body"><h5>Presentation</h5><p>Shortlisted teams present directly to Vikram Solar leadership. You decide what's worth taking forward.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ment-visual">
+    <div class="ment-img rs">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1400&auto=format&fit=crop" alt="Mentorship session" loading="lazy">
+      <div class="ment-img-cap">Mentor interaction — Week 3</div>
+    </div>
+    <div class="ment-img rs d3">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1400&auto=format&fit=crop" alt="Final presentation" loading="lazy">
+      <div class="ment-img-cap">Final showcase — Week 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PEOPLE ══════════ -->
+<section id="people" class="people">
+  <div class="people-intro">
+    <div>
+      <p class="eye r">The People in the Room</p>
+      <h2 class="hed r d1">The ones shaping<br>what comes next.</h2>
+    </div>
+    <p class="sub r d2">This challenge is proposed to Vikram Solar's leadership. These are the decision-makers participants will ultimately present to.</p>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card r d1">
+      <div class="person-img">
+        <!-- ASSET-REF: Replace with official Gyanesh Chaudhary portrait -->
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop&crop=face" alt="Gyanesh Chaudhary — portrait placeholder" loading="lazy">
+      </div>
+      <div class="person-info">
+        <div class="person-name">Gyanesh Chaudhary</div>
+        <div class="person-role">Founder & CMD, Vikram Solar</div>
+        <p class="person-note">Founded Vikram Solar in 2005. Built it into one of India's leading solar manufacturers and global exporters.</p>
+        <span class="person-tag">Primary Audience</span>
+      </div>
+    </div>
+    <div class="person-card r d2">
+      <div class="person-img">
+        <!-- ASSET-REF: Replace with Vikram Solar brand/marketing leader portrait -->
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop&crop=face" alt="Brand leadership placeholder" loading="lazy">
+      </div>
+      <div class="person-info">
+        <div class="person-name">Brand Leadership</div>
+        <div class="person-role">Marketing & Brand, Vikram Solar</div>
+        <p class="person-note">The team responsible for how Vikram Solar communicates its identity and story across markets.</p>
+        <span class="proposed-tag">To Be Confirmed</span>
+      </div>
+    </div>
+    <div class="person-card r d3">
+      <div class="person-img">
+        <!-- ASSET-REF: Replace with InGenuityX team portrait -->
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop&crop=face" alt="InGenuityX team placeholder" loading="lazy">
+      </div>
+      <div class="person-info">
+        <div class="person-name">InGenuityX Team</div>
+        <div class="person-role">Programme Directors, InGenuityX</div>
+        <p class="person-note">We design and run the challenge end-to-end — Vikram Solar shows up for the moments that matter.</p>
+        <span class="person-tag">Programme Partner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT VIKRAM ══════════ -->
+<section class="av">
+  <div class="av-img rl">
+    <img src="https://images.unsplash.com/photo-1509391366360-1e97d5259d52?q=80&w=1800&auto=format&fit=crop" alt="Vikram Solar installation" loading="lazy">
+  </div>
+  <div class="av-cnt rr">
+    <p class="eye">The Brand</p>
+    <h2 class="hed">Vikram<br>Solar.</h2>
+    <p>Founded in 2005. One of India's largest solar manufacturers — with a growing global footprint and engineering depth few can match.</p>
+    <p>The questions the industry faces now are the ones a generation of engineers, designers, and strategists should be cutting their teeth on.</p>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT INGENUITYX ══════════ -->
+<section class="ai">
+  <div class="ai-cnt rl">
+    <p class="eye">The Platform</p>
+    <h2 class="hed">InGenuityX.</h2>
+    <p>We connect young talent with real brand challenges — not textbook exercises. Twelve challenges. Thousands of participants. Ideas that brands actually use.</p>
+    <div class="flow">
+      <div class="flow-s r d1"><div class="n">1</div>Brand poses a real question</div>
+      <div class="flow-s r d2"><div class="n">2</div>Young talent self-selects in</div>
+      <div class="flow-s r d3"><div class="n">3</div>Six weeks of guided development</div>
+      <div class="flow-s r d4"><div class="n">4</div>Best ideas reach the brand</div>
+    </div>
+  </div>
+  <div class="ai-img rr">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1800&auto=format&fit=crop&crop=faces" alt="Young team at work" loading="lazy">
+  </div>
+</section>
+
+<!-- ══════════ CLOSING CTA ══════════ -->
+<section id="contact" class="cta-section">
+  <div class="cta-left rl">
+    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1400&auto=format&fit=crop" alt="Solar scale" loading="lazy">
+    <div class="cta-left-ov"></div>
+  </div>
+  <div class="cta-right rr">
+    <p class="eye r" style="color:var(--orange)">Start the conversation</p>
+    <h2 class="hed r d1">Which question should<br>we solve together?</h2>
+    <p class="sub r d2">We've built the framework. We've proposed the themes. All we need now is a conversation about which one fits Vikram Solar best.</p>
+    <div class="cta-contacts r d3">
+      <div class="cta-contact-item"><span>✉</span><a href="mailto:hello@ingenuityx.com">hello@ingenuityx.com</a></div>
+      <div class="cta-contact-item"><span>🌐</span><a href="https://ingenuityx-frontend.vercel.app/" target="_blank" rel="noopener">ingenuityx-frontend.vercel.app</a></div>
+    </div>
+    <div class="cta-btns r d4">
+      <a href="mailto:hello@ingenuityx.com" class="btn-p">Discuss the collaboration</a>
+      <a href="#themes" class="btn-dk">Review the themes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+/* ── Hero chapter controller ─────────────────────────────── */
+(function(){
+  const D = 6000;
+  const ms = [document.getElementById('m0'),document.getElementById('m1'),document.getElementById('m2')];
+  const hs = [document.getElementById('c0'),document.getElementById('c1'),document.getElementById('c2')];
+  const dots = document.querySelectorAll('.dot');
+  let cur=0, timer=null;
+  const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function go(idx){
+    ms[cur].classList.remove('on'); hs[cur].classList.remove('on');
+    dots[cur].classList.remove('run');
+    const f=dots[cur].querySelector('.dot-f');
+    f.style.animation='none'; f.offsetHeight;
+    cur=idx;
+    ms[cur].classList.add('on'); hs[cur].classList.add('on');
+    dots[cur].classList.add('run');
+    const nf=dots[cur].querySelector('.dot-f');
+    nf.style.animation=''; nf.style.animation=`dotProg ${D/1000}s linear forwards`;
+  }
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{ clearInterval(timer); go(i); start(); }));
+  function start(){ if(reduced)return; timer=setInterval(()=>go((cur+1)%ms.length),D); }
+  dots[0].querySelector('.dot-f').style.animation=`dotProg ${D/1000}s linear forwards`;
+  start();
+})();
+
+/* ── Scroll reveal ───────────────────────────────────────── */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const els=document.querySelectorAll('.r,.rl,.rr,.rs');
+  if(reduced){ els.forEach(e=>e.classList.add('on')); return; }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* ── Stats counter ───────────────────────────────────────── */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const finals={ 3200:'3,200+', 100:'100+', 12:'12', 6:'6' };
+  const els=document.querySelectorAll('.stat-n[data-target]');
+  if(reduced){ els.forEach(el=>{ el.textContent=finals[+el.dataset.target]||el.dataset.target; }); return; }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const el=entry.target, target=+el.dataset.target, fin=finals[target]||String(target);
+      const dur=1600, step=16, steps=dur/step, inc=target/steps;
+      let c=0;
+      const t=setInterval(()=>{
+        c=Math.min(c+inc,target);
+        if(c>=target){ el.textContent=fin; clearInterval(t); }
+        else{ const v=Math.round(c); el.textContent=v>=1000?v.toLocaleString('en-IN'):v; }
+      },step);
+      io.unobserve(el);
+    });
+  },{threshold:.5});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

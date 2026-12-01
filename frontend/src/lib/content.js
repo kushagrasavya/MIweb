@@ -180,6 +180,13 @@ export const CASE_STUDIES = [
       img: "/images/Trivia_2.png",
     },
   },
+  {
+    slug: "fmcg-patent-landscape",
+    cardTitle: "One FMCG category accounted for over half of patent filings. Where did yours rank?",
+    subtitle: "Innovation intelligence · FMCG patent landscape",
+    bannerImg: "/images/fmcg/hero.webp",
+    strip: "#d8f58b",
+  },
 ];
 
 export const SERVICES = [

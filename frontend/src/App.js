@@ -9,6 +9,7 @@ import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
 
 import HomePage from "@/pages/HomePage";
+import FmcgPatentCaseStudy from "@/pages/FmcgPatentCaseStudy";
 import CaseStudyPage from "@/pages/CaseStudyPage";
 import ServicesPage from "@/pages/ServicesPage";
 import ContactPage from "@/pages/ContactPage";
@@ -26,6 +27,7 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/case/fmcg-patent-landscape" element={<FmcgPatentCaseStudy />} />
             <Route path="/case/:slug" element={<CaseStudyPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/contact" element={<ContactPage />} />

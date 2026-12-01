@@ -24,11 +24,11 @@ export default function CaseStudyCards() {
             </p>
           </div>
           <div className="text-white/40 text-sm uppercase tracking-[0.25em]">
-            03 / featured
+            {String(CASE_STUDIES.length).padStart(2, "0")} / featured
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {CASE_STUDIES.map((cs, i) => (
             <motion.div
               key={cs.slug}
@@ -51,7 +51,7 @@ export default function CaseStudyCards() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06060A] via-[#06060A]/30 to-transparent" />
                   <div className="absolute top-4 left-7 text-[11px] uppercase tracking-[0.3em] text-white/70">
-                    Case 0{i + 1}
+                    Case {String(i + 1).padStart(2, "0")}
                   </div>
                 </div>
                 <div className="p-7 pl-10">
