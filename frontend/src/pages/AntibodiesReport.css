@@ -1,0 +1,2 @@
+.antibodies-report-host { display:block; cursor:auto; }
+html:has(.antibodies-report-host), body:has(.antibodies-report-host) { overflow-x:visible; background:#fff; scroll-behavior:smooth; scroll-padding-top:70px; }

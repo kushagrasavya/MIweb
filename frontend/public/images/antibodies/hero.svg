@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hero-art" viewBox="0 0 640 640" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DE1C2"/><stop offset="1" stop-color="#0E9F8A"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#F0442A"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A99BFF"/><stop offset="1" stop-color="#6A55F5"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A78"/><stop offset="1" stop-color="#1D2850"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="arm"><rect x="-26" y="-118" width="52" height="58" rx="16"/><rect x="-26" y="-56" width="52" height="56" rx="16" opacity=".78"/></g>
+<g id="fc"><rect x="-56" y="0" width="52" height="56" rx="16" fill="url(#gF)"/><rect x="4" y="0" width="52" height="56" rx="16" fill="url(#gF)" opacity=".85"/>
+<rect x="-56" y="62" width="52" height="56" rx="16" fill="url(#gF)"/><rect x="4" y="62" width="52" height="56" rx="16" fill="url(#gF)" opacity=".85"/>
+<circle cx="0" cy="90" r="7" fill="#FFC857"/></g>
+<g id="ab"><use href="#fc"/><g transform="translate(-34,-6) rotate(-38)" fill="url(#gA)"><use href="#arm"/></g><g transform="translate(34,-6) rotate(38)" fill="url(#gB)"><use href="#arm"/></g>
+<path d="M-30 -4 H30" stroke="#5B6A9A" stroke-width="6" stroke-linecap="round"/></g>
+<g id="tri"><use href="#fc"/><g transform="translate(-34,-6) rotate(-42)" fill="url(#gA)"><use href="#arm"/></g><g transform="translate(34,-6) rotate(42)" fill="url(#gB)"><use href="#arm"/></g>
+<g transform="translate(0,-40)" fill="url(#gC)"><use href="#arm"/></g><path d="M-30 -4 H30" stroke="#5B6A9A" stroke-width="6" stroke-linecap="round"/></g>
+</defs>
+<g opacity=".35" fill="none" stroke="#2A3A6E"><circle cx="330" cy="330" r="290"/><circle cx="330" cy="330" r="215"/><circle cx="330" cy="330" r="140"/></g>
+<g opacity=".18"><use href="#ab" transform="translate(110,150) scale(.42) rotate(-20)"/><use href="#ab" transform="translate(560,170) scale(.36) rotate(25)"/><use href="#tri" transform="translate(540,560) scale(.4) rotate(-15)"/><use href="#ab" transform="translate(95,540) scale(.33) rotate(30)"/></g>
+<g filter="url(#glow)"><circle cx="168" cy="118" r="20" fill="#2DE1C2" opacity=".9"/><path d="M478 100 l24 40 h-48z" fill="#FF6A45" opacity=".9"/></g>
+<path d="M168 138 C 190 180, 220 200, 236 222" stroke="#2DE1C2" stroke-width="2" stroke-dasharray="3 7" fill="none" opacity=".7"/>
+<path d="M478 142 C 460 180, 440 200, 424 222" stroke="#FF6A45" stroke-width="2" stroke-dasharray="3 7" fill="none" opacity=".7"/>
+<use href="#ab" transform="translate(330,360) scale(1.55)"/>
+<g font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="2" fill="#9FB0E0"><text x="120" y="80">TARGET A</text><text x="440" y="76">TARGET B</text><text x="276" y="610">ONE MOLECULE</text></g>
+</svg>
