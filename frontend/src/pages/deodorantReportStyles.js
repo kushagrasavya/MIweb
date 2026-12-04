@@ -348,9 +348,6 @@ const reportStyles = String.raw`:host{all:initial;display:block;font:16px/normal
   
 
 /* React report enhancements: motion and direct exploration of each sweat moment. */
-.mn-sweat .mn-report-nav {position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px max(1.1rem,calc((100% - 1220px)/2));background:#101113ed;backdrop-filter:blur(16px);border-bottom:1px solid #414951;font-size:14px;}
-.mn-sweat .mn-report-nav a {text-decoration:none;color:#f4d348;}
-.mn-sweat .mn-report-nav span {color:#aebbc3;font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
 .mn-sweat .mn-reading-progress {position:fixed;top:0;left:0;right:0;height:3px;z-index:40;pointer-events:none;}
 .mn-sweat .mn-reading-progress span {display:block;height:100%;background:linear-gradient(90deg,#65dbf4,#f4d348);transform:scaleX(0);transform-origin:left;}
 .mn-sweat .mn-moments li {list-style:none;padding:0;border:0;background:transparent;}
@@ -372,7 +369,6 @@ const reportStyles = String.raw`:host{all:initial;display:block;font:16px/normal
 @media(prefers-reduced-motion:reduce) {
  .mn-sweat *, .mn-sweat *::before, .mn-sweat *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
-@media(max-width:560px) {.mn-sweat .mn-report-nav span {display:none;}}
-@media print {.mn-sweat .mn-report-nav,.mn-sweat .mn-reading-progress {display:none;}}
+@media print {.mn-sweat .mn-reading-progress {display:none;}}
 `;
 export default reportStyles;

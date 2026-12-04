@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
 import reportStyles from "./deodorantReportStyles";
 import { animateDeodorantReport } from "./deodorantReportEffects";
 import "./DeodorantReport.css";
@@ -18,7 +17,6 @@ function ReportContent() {
   return <div ref={root} className="mn-sweat" data-testid="deodorant-report">
     <style>{reportStyles}</style>
     <div className="mn-reading-progress" aria-hidden="true"><span /></div>
-    <div className="mn-report-nav"><Link to="/lab-notes/fmcg?topic=deodorant">Back to Deodorant research</Link><span>Deodorant Signals</span></div>
 
 <article className="mn-article mn-shell" aria-labelledby="mn-title">
   <header>
