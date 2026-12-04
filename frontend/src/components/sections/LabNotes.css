@@ -1,0 +1,64 @@
+/* The filter pill expands into a single surface, as in the motion reference. */
+.lab-filter {
+  position: relative;
+  width: 156px;
+  max-width: calc(100% - 24px);
+  margin: 0 0 28px auto;
+  border: 1px solid #dedede;
+  border-radius: 36px;
+  background: #fff;
+  color: #17191b;
+  box-shadow: 0 5px 18px #0003;
+  transition: width 520ms cubic-bezier(.22,1,.36,1), border-radius 520ms cubic-bezier(.22,1,.36,1), box-shadow 350ms;
+}
+.lab-filter--open { width: 640px; border-radius: 4px; box-shadow: 0 16px 42px #0004; }
+.lab-filter-toggle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  padding: 0 30px 0 42px;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: height 520ms cubic-bezier(.22,1,.36,1), padding 520ms;
+}
+.lab-filter-title { font-size: 16px; font-weight: 600; }
+.lab-filter--open .lab-filter-toggle { height: 60px; padding: 0 24px; }
+.lab-filter-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  transition: left 520ms cubic-bezier(.22,1,.36,1), width 520ms, height 520ms, box-shadow 400ms;
+}
+.lab-filter--open .lab-filter-icon { left: -25px; width: 50px; height: 50px; box-shadow: 0 3px 15px #0002; border: 1px solid #eee; }
+.lab-filter-icon svg { position: absolute; width: 21px; height: 21px; transition: opacity 200ms, transform 450ms cubic-bezier(.22,1,.36,1); }
+.lab-filter-arrow { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.lab-filter--open .lab-filter-arrow { opacity: 1; transform: rotate(0) scale(1); }
+.lab-filter--open .lab-filter-sliders { opacity: 0; transform: rotate(90deg) scale(.6); }
+.lab-filter-badge { position: absolute; right: 10px; background: #c8ff00; color: #17191b; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; display: grid; place-items: center; }
+.lab-filter-options { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 420ms cubic-bezier(.22,1,.36,1), opacity 180ms, visibility 420ms; }
+.lab-filter--open .lab-filter-options { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 480ms 80ms cubic-bezier(.22,1,.36,1), opacity 280ms 150ms, visibility 0ms; }
+.lab-filter-options-clip { min-height: 0; overflow: hidden; }
+.lab-filter-choices { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 24px 24px; }
+.lab-filter-choice { padding: 10px 16px; border: 1px solid #d9dde0; border-radius: 24px; background: #f4f5f6; color: #34383d; font: inherit; font-size: 15px; cursor: pointer; transition: background 180ms, border-color 180ms, transform 180ms; }
+.lab-filter-choice:hover { background: #e8ebed; transform: translateY(-1px); }
+.lab-filter-choice[aria-pressed="true"] { background: #c8ff00; color: #111; border-color: #b6e800; }
+.lab-filter-toggle:focus-visible, .lab-filter-choice:focus-visible { outline: 3px solid #87b300; outline-offset: 4px; }
+@media (max-width: 560px) { .lab-filter-choices { padding: 4px 16px 20px; gap: 8px; } .lab-filter-choice { font-size: 14px; padding: 10px 13px; } }
+@media (prefers-reduced-motion: reduce) { .lab-filter, .lab-filter *, .lab-filter svg { transition: none !important; } }
