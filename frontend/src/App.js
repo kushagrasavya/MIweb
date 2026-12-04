@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
 
+import LabNotes from "@/components/sections/LabNotes";
 import HomePage from "@/pages/HomePage";
 import FmcgPatentCaseStudy from "@/pages/FmcgPatentCaseStudy";
 import CaseStudyPage from "@/pages/CaseStudyPage";
@@ -26,6 +27,7 @@ function AppContent() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/lab-notes" element={<LabNotes />} />
             <Route path="/lab-notes/fmcg-patent-landscape" element={<FmcgPatentCaseStudy />} />
             <Route path="/case/fmcg-patent-landscape" element={<Navigate to="/lab-notes/fmcg-patent-landscape" replace />} />
             <Route path="/case/:slug" element={<CaseStudyPage />} />

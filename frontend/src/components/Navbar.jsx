@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 const links = [
   { to: "/", label: "Home" },
   { to: "/#stories", label: "Stories" },
+  { to: "/lab-notes", label: "Lab notes", newTab: true },
   { to: "/#about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/#voices", label: "Voices" },
@@ -52,7 +53,7 @@ export default function Navbar() {
         
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-6">
           {links.map((l) =>
             l.to.startsWith("/#") ? (
               <a
@@ -68,6 +69,9 @@ export default function Navbar() {
               <NavLink
                 key={l.to}
                 to={l.to}
+                target={l.newTab ? "_blank" : undefined}
+                rel={l.newTab ? "noopener noreferrer" : undefined}
+                aria-label={l.newTab ? `${l.label} (opens in a new tab)` : undefined}
                 className={({ isActive }) =>
                   `link-underline text-[13px] uppercase tracking-[0.18em] ${
                     isActive ? "text-white" : "text-white/70 hover:text-white"
@@ -81,7 +85,7 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden xl:block">
           <Link to="/contact" className="btn-pill btn-pill--lime" data-testid="nav-talk-cta">
             Let's Talk
             <span aria-hidden>→</span>
@@ -89,7 +93,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden w-10 h-10 flex items-center justify-center text-white"
+          className="xl:hidden w-10 h-10 flex items-center justify-center text-white"
           onClick={() => setMobileOpen((v) => !v)}
           data-testid="nav-mobile-toggle"
           aria-label="Toggle menu"
@@ -103,7 +107,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-[#06060A] border-t border-line px-5 py-6" data-testid="nav-mobile-menu">
+        <div className="xl:hidden bg-[#06060A] border-t border-line px-5 py-6" data-testid="nav-mobile-menu">
           <div className="flex flex-col gap-4">
             {links.map((l) =>
               l.to.startsWith("/#") ? (
@@ -119,6 +123,9 @@ export default function Navbar() {
                 <Link
                   key={l.to}
                   to={l.to}
+                target={l.newTab ? "_blank" : undefined}
+                rel={l.newTab ? "noopener noreferrer" : undefined}
+                aria-label={l.newTab ? `${l.label} (opens in a new tab)` : undefined}
                   className="text-white/80 text-sm uppercase tracking-[0.18em]"
                 >
                   {l.label}

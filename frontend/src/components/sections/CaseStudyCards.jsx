@@ -7,7 +7,7 @@ export default function CaseStudyCards() {
     <section
       id="stories"
       // Changed overflow-hidden to overflow-x-clip
-      className="relative bg-[#06060A] pt-28 pb-10 md:pt-36 md:pb-12 overflow-x-clip"
+      className="relative bg-[#06060A] py-28 md:py-36 overflow-x-clip"
       data-testid="case-studies-section"
     >
       <div className="absolute top-0 right-0 w-[700px] h-[700px] orb orb--red opacity-30" />

@@ -32,7 +32,7 @@ export default function Footer() {
               {[
                 { to: "/", l: "Home" },
                 { to: "/#stories", l: "Stories that Matter" },
-                { to: "/#lab-notes", l: "Lab notes" },
+                { to: "/lab-notes", l: "Lab notes", newTab: true },
                 { to: "/#about", l: "About Us" },
                 { to: "/services", l: "What We Do" },
                 { to: "/#voices", l: "Social Proof" },
@@ -49,6 +49,9 @@ export default function Footer() {
                   ) : (
                     <Link
                       to={x.to}
+                      target={x.newTab ? "_blank" : undefined}
+                      rel={x.newTab ? "noopener noreferrer" : undefined}
+                      aria-label={x.newTab ? `${x.l} (opens in a new tab)` : undefined}
                       className="text-white/70 hover:text-white transition text-sm link-underline"
                     >
                       {x.l}

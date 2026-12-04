@@ -5,8 +5,8 @@ import reportStyles from "./fmcgReportStyles";
 import "./FmcgPatentCaseStudy.css";
 const categories = [{name:"Home care",share:14.3},{name:"Oral care",share:12.9},{name:"Hair care",share:10.3},{name:"Odor control (home care)",share:6.2},{name:"Deodorant",share:4.8}];
 const contacts = {
- email: {href:"mailto:storm@minervainnov.com",label:"storm@minervainnov.com",help:"Scan to compose an email, or select the email address.",image:"/images/fmcg/qr-email.svg",caption:"Scan to email Minnerva"},
- phone: {href:"tel:+918320262013",label:"+91 8320 262 013",help:"Scan to open your dialer, or select the phone number.",image:"/images/fmcg/qr-phone.svg",caption:"Scan to call Minnerva"}
+ email: {href:"mailto:storm@minervainnov.com",label:"storm@minervainnov.com",help:"Select the email address to compose an email.",image:"/images/fmcg/qr-email.svg",caption:"Scan to email Minnerva"},
+ phone: {href:"tel:+918320262013",label:"+91 8320 262 013",help:"Select the phone number to open your dialer.",image:"/images/fmcg/qr-phone.svg",caption:"Scan to call Minnerva"}
 };
 function ReportContent() {
  const root = useRef(null);
@@ -120,7 +120,7 @@ function ReportContent() {
 <p className="contact-eyebrow">LET’S TALK INNOVATION</p>
 <h2 id="leadership-heading">What do you want to see next?</h2>
 <p className="contact-intro">Share your questions or tell us which category you’d like to explore. Choose how you’d like to get in touch.</p>
-<div className="contact-methods" role="group" aria-label="Choose contact method">{Object.keys(contacts).map(method => <button type="button" className="contact-method" key={method} aria-pressed={contactMethod === method} onClick={() => setContactMethod(method)}>{method === 'email' ? 'Email us' : 'Call us'}</button>)}</div><div className="contact-details" aria-live="polite"><a id="contact-direct" href={contact.href}>{contact.label}</a><p id="contact-help">{contact.help}</p></div></div><figure className="contact-qr-card"><div className="contact-qr-surface"><img id={`contact-qr-${contactMethod}`} src={contact.image} alt={contact.caption} width="232" height="232" /></div><figcaption id="contact-qr-caption">{contact.caption}</figcaption><span className="contact-qr-note">Open your phone’s camera and scan</span></figure><div className="insight-character" aria-hidden="true"><svg viewBox="0 0 240 280" fill="none">
+<div className="contact-methods" role="group" aria-label="Choose contact method">{Object.keys(contacts).map(method => <button type="button" className="contact-method" key={method} aria-pressed={contactMethod === method} onClick={() => setContactMethod(method)}>{method === 'email' ? 'Email us' : 'Call us'}</button>)}</div><div className="contact-details" aria-live="polite"><a id="contact-direct" href={contact.href}>{contact.label}</a><p id="contact-help">{contact.help}</p></div></div><figure className="contact-qr-card"><div className="contact-qr-surface"><img id="contact-qr-whatsapp" src="/images/fmcg/qr-whatsapp.png" alt="QR code to contact Minnerva on WhatsApp" width="232" height="232" /></div><figcaption id="contact-qr-caption">Scan to chat on WhatsApp</figcaption><span className="contact-qr-note">Open your phone’s camera and scan</span></figure><div className="insight-character" aria-hidden="true"><svg viewBox="0 0 240 280" fill="none">
 <defs><linearGradient id="bot-shell" x1="55" y1="65" x2="190" y2="210" gradientUnits="userSpaceOnUse"><stop stopColor="#dbf7ff"></stop><stop offset=".45" stopColor="#70c7e0"></stop><stop offset="1" stopColor="#28728d"></stop></linearGradient><linearGradient id="bot-glass"><stop stopColor="#394e5b"></stop><stop offset="1" stopColor="#202a32"></stop></linearGradient></defs>
 <ellipse cx="120" cy="256" rx="68" ry="12" fill="#15191e" opacity=".2"></ellipse>
 <path d="M80 195 72 232M154 195l14 37" stroke="#5296b0" strokeWidth="20" strokeLinecap="round"></path>
