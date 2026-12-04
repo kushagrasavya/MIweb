@@ -32,6 +32,7 @@ export default function Footer() {
               {[
                 { to: "/", l: "Home" },
                 { to: "/#stories", l: "Stories that Matter" },
+                { to: "/#lab-notes", l: "Lab notes" },
                 { to: "/#about", l: "About Us" },
                 { to: "/services", l: "What We Do" },
                 { to: "/#voices", l: "Social Proof" },

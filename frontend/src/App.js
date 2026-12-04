@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from "sonner";
 
@@ -17,7 +17,7 @@ import ContactPage from "@/pages/ContactPage";
 import "@/App.css";
 
 function AppContent() {
-  const isReport = useLocation().pathname === "/case/fmcg-patent-landscape";
+  const isReport = ["/lab-notes/fmcg-patent-landscape", "/case/fmcg-patent-landscape"].includes(useLocation().pathname);
   return (
     <div className="App">
 
@@ -26,7 +26,8 @@ function AppContent() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/case/fmcg-patent-landscape" element={<FmcgPatentCaseStudy />} />
+            <Route path="/lab-notes/fmcg-patent-landscape" element={<FmcgPatentCaseStudy />} />
+            <Route path="/case/fmcg-patent-landscape" element={<Navigate to="/lab-notes/fmcg-patent-landscape" replace />} />
             <Route path="/case/:slug" element={<CaseStudyPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/contact" element={<ContactPage />} />

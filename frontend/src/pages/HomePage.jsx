@@ -1,4 +1,5 @@
 import Hero from "../components/sections/Hero";
+import LabNotes from "../components/sections/LabNotes";
 import CaseStudyCards from "../components/sections/CaseStudyCards";
 import MarqueeBar from "../components/MarqueeBar";
 import AboutServices from "../components/sections/AboutServices";
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CaseStudyCards />
+      <LabNotes />
       <MarqueeBar
         items={MARQUEE_MAIN}
         prefix="DO YOU KNOW?"
