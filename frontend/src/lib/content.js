@@ -201,6 +201,15 @@ export const LAB_NOTES = [
     bannerImg: "/images/antibodies/hero.svg",
     strip: "#14C2A3",
   },
+  {
+    slug: "deodorant-signals",
+    category: "FMCG",
+    topics: ["deodorant"],
+    cardTitle: "Did you know? Three brands are tackling sweat at three different moments in the day.",
+    subtitle: "Deodorant Signals · Dove, Bioré & Sanex",
+    bannerImg: "/images/deodorant/hero.svg",
+    strip: "#f4d348",
+  },
 ];
 
 export const SERVICES = [

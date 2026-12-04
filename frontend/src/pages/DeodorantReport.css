@@ -1,0 +1,2 @@
+.deodorant-report-host {display:block;cursor:auto;}
+html:has(.deodorant-report-host), body:has(.deodorant-report-host) {overflow-x:visible;background:#101113;scroll-padding-top:80px;}

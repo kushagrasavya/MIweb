@@ -74,7 +74,7 @@ export default function Navbar() {
                 aria-label={l.newTab ? `${l.label} (opens in a new tab)` : undefined}
                 className={({ isActive }) =>
                   `link-underline text-[13px] uppercase tracking-[0.18em] ${
-                    l.to === "/lab-notes" ? "text-lime font-semibold" : isActive ? "text-white" : "text-white/70 hover:text-white"
+                    isActive ? "text-white" : "text-white/70 hover:text-white"
                   }`
                 }
                 data-testid={`nav-link-${l.label.toLowerCase()}`}
@@ -115,7 +115,7 @@ export default function Navbar() {
                   key={l.to}
                   href={l.to}
                   onClick={() => handleAnchor(l.to)}
-                  className={`text-sm uppercase tracking-[0.18em] ${l.to === "/lab-notes" ? "text-lime font-semibold" : "text-white/80"}`}
+                  className="text-white/80 text-sm uppercase tracking-[0.18em]"
                 >
                   {l.label}
                 </a>
@@ -126,7 +126,7 @@ export default function Navbar() {
                 target={l.newTab ? "_blank" : undefined}
                 rel={l.newTab ? "noopener noreferrer" : undefined}
                 aria-label={l.newTab ? `${l.label} (opens in a new tab)` : undefined}
-                  className={`text-sm uppercase tracking-[0.18em] ${l.to === "/lab-notes" ? "text-lime font-semibold" : "text-white/80"}`}
+                  className="text-white/80 text-sm uppercase tracking-[0.18em]"
                 >
                   {l.label}
                 </Link>
