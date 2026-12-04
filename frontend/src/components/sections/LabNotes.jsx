@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { LAB_NOTES } from "../../lib/content";
 
@@ -29,12 +29,15 @@ function ResearchCard({ note }) {
 }
 
 export default function LabNotes({ category }) {
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterButton = useRef(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get("topic") || "all";
   const active = filters.some(([id]) => id === requested) ? requested : "all";
   const notes = LAB_NOTES.filter(note => note.category === category && (category !== "FMCG" || active === "all" || note.topics?.includes(active)));
 
   useEffect(() => {
+    setFiltersOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     const previous = document.title;
     document.title = `${category ? `${category} | ` : ""}Lab notes | Minnerva Innov`;
@@ -45,7 +48,7 @@ export default function LabNotes({ category }) {
     <section id="lab-notes" className="relative bg-[#0a0a12] pt-48 pb-24 md:pt-56 md:pb-32 min-h-screen" aria-labelledby="lab-notes-heading" data-testid="lab-notes-section">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         {category && <Link to="/lab-notes" className="btn-pill btn-pill--ghost mb-6" data-testid="lab-notes-back">Back to Lab notes</Link>}
-        <h1 id="lab-notes-heading" className="display-xl mb-12">{category || "Choose a category"}</h1>
+        <h1 id="lab-notes-heading" className={category ? "display-xl mb-12" : "sr-only"}>{category || "Lab notes"}</h1>
         {!category ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8" data-testid="lab-category-grid">
             {categories.map(item => (
@@ -66,12 +69,15 @@ export default function LabNotes({ category }) {
           <>
             {category === "FMCG" && (
               <div className="mb-12">
-                <h2 className="text-lg text-white/80 mb-5">Filter by category</h2>
-                <div className="flex flex-wrap gap-3" role="group" aria-label="Filter FMCG research">
+                <button ref={filterButton} type="button" className="btn-pill btn-pill--ghost" aria-expanded={filtersOpen} aria-controls="fmcg-filters" onClick={() => setFiltersOpen(open => !open)}>
+                  Filters{active !== "all" && <span className="text-lime">: {filters.find(([id]) => id === active)[1]}</span>}
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`}><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                {filtersOpen && <div id="fmcg-filters" className="flex flex-wrap gap-3 mt-5 p-5 rounded-2xl border border-white/10 bg-white/[0.02]" role="group" aria-label="Filter FMCG research" onKeyDown={event => { if (event.key === "Escape") { setFiltersOpen(false); filterButton.current?.focus(); } }}>
                   {filters.map(([id, label]) => (
-                    <button key={id} type="button" aria-pressed={active === id} onClick={() => setSearchParams(id === "all" ? {} : { topic: id })} className={`rounded-full border px-5 py-3 text-base transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${active === id ? "bg-lime text-[#06060A] border-lime" : "border-white/20 text-white/70 hover:border-white/50 hover:text-white"}`}>{label}</button>
+                    <button key={id} type="button" aria-pressed={active === id} onClick={() => { setSearchParams(id === "all" ? {} : { topic: id }); setFiltersOpen(false); filterButton.current?.focus(); }} className={`rounded-full border px-5 py-3 text-base transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${active === id ? "bg-lime text-[#06060A] border-lime" : "border-white/20 text-white/70 hover:border-white/50 hover:text-white"}`}>{label}</button>
                   ))}
-                </div>
+                </div>}
               </div>
             )}
             <div className="flex justify-end mb-6">
