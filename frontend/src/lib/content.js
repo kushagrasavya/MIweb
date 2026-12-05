@@ -185,17 +185,9 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
-    slug: "fmcg-patent-landscape",
-    category: "FMCG",
-    topics: ["oral-care", "skin-body-care", "hair-care", "home-care", "odor-control", "deodorant"],
-    cardTitle: "One FMCG category accounted for over half of patent filings. Where did yours rank?",
-    subtitle: "Innovation intelligence · FMCG patent landscape",
-    bannerImg: "/images/fmcg/hero.webp",
-    strip: "#d8f58b",
-  },
-  {
     slug: "next-generation-antibodies-part-1",
     category: "Pharma",
+    categories: ["FMCG", "Pharma"],
     cardTitle: "Next-Generation Antibodies — Part 1 of 3",
     subtitle: "Pharma · December 2026",
     bannerImg: "/images/antibodies/hero.svg",

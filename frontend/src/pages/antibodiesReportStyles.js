@@ -209,7 +209,7 @@ nav.top .w{height:64px}
 .sn2{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7F8BB2;margin-bottom:4px}.sp.now .sn2{color:var(--teal)}
 .sp b{display:block;font-family:var(--h);font-size:17px;color:inherit}.sp em{display:block;font-style:normal;font-size:13.5px;margin-top:2px;opacity:.85}
 .soon{display:inline-block;margin-top:20px;font-size:14px;color:#9FB0E0;border:1px dashed rgba(255,255,255,.25);padding:6px 12px;border-radius:999px}
-.next{background:#fff;padding:96px 0 64px;text-align:center}
+.nextsec{background:#fff;padding:96px 0 64px;text-align:center}
 .nq{font-size:clamp(34px,4.2vw,56px)!important;line-height:1.05;letter-spacing:-.03em;margin:0 auto 14px!important;max-width:900px}
 .nsub{font-size:18px;color:var(--ink2);max-width:640px;margin:0 auto 36px}
 .ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
@@ -238,5 +238,14 @@ box-shadow:0 30px 80px rgba(7,14,36,.35),0 0 0 1px var(--line);position:relative
 @media (max-width:1100px){.links a:not(.ncta){display:none}}
 @media (max-width:860px){.links{display:flex}.sgrid,.ngrid{grid-template-columns:1fr}.ccard{grid-template-columns:1fr;padding:30px 24px}.cr{justify-self:start}.contact{background:linear-gradient(180deg,#fff 0,#fff 12%,#070E24 12%)}}
 @media (max-width:560px){.nlogo{height:30px}.btxt{font-size:13px}.cb{min-width:0;width:100%}.cb b{font-size:16px;word-break:break-all}.clogo{height:48px}}
+
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:76px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.logos img{display:block;width:auto;max-width:100%;filter:grayscale(1);opacity:.6;transition:filter .25s,opacity .25s}
+.logos .l1{height:30px}.logos .l1.big{height:40px}.logos .l1.wide{height:20px}.logos .l1.wide2{height:22px}.logos .l2{height:20px}.logos .l2.wide{height:18px}
+.logos .with{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.logos .brk{flex-basis:100%;height:0}
+.lgtext{font-family:var(--h);font-weight:700;font-size:24px;letter-spacing:.14em;color:#9AA2BC;transition:color .25s}
+.co:hover .logos img{filter:none;opacity:1}.co:hover .lgtext{color:var(--ink)}
+@media (hover:none){.logos img{filter:none;opacity:1}.lgtext{color:var(--ink)}}
 `;
 export default reportStyles;

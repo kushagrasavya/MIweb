@@ -35,7 +35,7 @@ export default function LabNotes({ category }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get("topic") || "all";
   const active = filters.some(([id]) => id === requested) ? requested : "all";
-  const notes = LAB_NOTES.filter(note => note.category === category && (category !== "FMCG" || active === "all" || note.topics?.includes(active)));
+  const notes = LAB_NOTES.filter(note => (note.categories || [note.category]).includes(category) && (category !== "FMCG" || active === "all" || note.topics?.includes(active)));
 
   useEffect(() => {
     setFiltersOpen(false);
