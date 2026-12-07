@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 const links = [
   { to: "/", label: "Home" },
   { to: "/#stories", label: "Stories" },
-  { to: "/lab-notes", label: "Lab notes", newTab: true },
   { to: "/#about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/#voices", label: "Voices" },
+  { to: "/lab-notes", label: "Lab notes", newTab: true },
   { to: "/contact", label: "Contact" },
 ];
 
