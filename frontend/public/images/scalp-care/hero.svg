@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 500" role="img" aria-label="Illustration of scalp surface, hair follicles and an animated scan line">
+<defs>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#81a89d" opacity=".15"/></pattern>
+  <linearGradient id="tissue" x2=".12" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#489981"/><stop offset=".22" stop-color="#28564b"/><stop offset="1" stop-color="#122427"/></linearGradient>
+  <linearGradient id="hair" x2="1" y2=".82"><stop stop-color="#ecffde"/><stop offset=".47" stop-color="#8cd3ad"/><stop offset="1" stop-color="#2c6659"/></linearGradient>
+  <radialGradient id="target-glow"><stop stop-color="#e1ff65" stop-opacity=".2"/><stop offset="1" stop-color="#e1ff65" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam"><stop stop-color="#cdfc8f" stop-opacity="0"/><stop offset=".49" stop-color="#cdfc8f" stop-opacity=".9"/><stop offset="1" stop-color="#cdfc8f" stop-opacity="0"/></linearGradient>
+  <clipPath id="diagram-bounds"><rect x="40" y="37" width="550" height="425" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#diagram-bounds)">
+<rect x="40" y="37" width="550" height="425" fill="url(#grid)"/>
+<path d="M39 265c95-39 152 16 238-8s176-18 313-4v204H39z" fill="url(#tissue)" stroke="#75d6b3" stroke-width="2"/>
+<path d="M40 283c79-29 166 11 239-10s167-17 313-3M40 422c106-27 174 23 261 4s165-43 290-15" fill="none" stroke="#7ebeab" opacity=".4"/>
+<g stroke="#457e6d" stroke-width="1" opacity=".65" fill="none">
+<path d="M41 309c43-20 74-15 132 0s86 7 116-5 84-24 129-18 114 15 173 11m-550 37c52-14 91-17 135 3s84 16 120 0 82-28 128-20 112 5 166 8m-549 36c28-11 75-18 125 3s94 20 132 4 82-36 124-21 110 5 168 5"/>
+<circle cx="92" cy="391" r="15"/><circle cx="519" cy="388" r="19"/><circle cx="306" cy="399" r="8"/>
+</g>
+<g stroke-linecap="round" fill="none">
+<path d="M140 250c-13 38-21 84-15 114 10 42 33 38 45 11 6-22-2-51-1-77 1-19 7-31 14-50" stroke="#8addbd" opacity=".58" stroke-width="2"/>
+<path d="M325 247c-16 46-25 96-17 137 6 40 30 42 46 9 11-27-3-64-1-91 1-17 8-41 13-55" stroke="#a0efc8" opacity=".75" stroke-width="2"/>
+<path d="M482 246c-20 44-23 93-13 121 10 28 33 29 44-3s-10-66 5-116" stroke="#8addbd" opacity=".58" stroke-width="2"/>
+<path d="M150 369c-11-67 13-118 38-173 20-44 27-82 26-109M335 383c-15-69 9-134 34-186 24-51 27-103 20-141M493 358c-13-39-4-78 17-119 25-49 31-94 27-128" stroke="url(#hair)" stroke-width="9"/>
+<path d="M147 366c-10-67 11-115 36-170m148 182c-16-67 8-128 32-181m127 157c-11-36-3-76 15-111" stroke="#d0ffdb" opacity=".32" stroke-width="2"/>
+</g>
+<g fill="#a4ecc7">
+<circle class="pulse" cx="79" cy="244" r="4"/><circle class="pulse" cx="119" cy="235" r="3"/><circle class="pulse" cx="218" cy="244" r="5"/><circle class="pulse" cx="267" cy="242" r="3"/><circle class="pulse" cx="420" cy="228" r="4"/><circle class="pulse" cx="452" cy="235" r="3"/><circle class="pulse" cx="553" cy="237" r="5"/>
+</g>
+<circle cx="350" cy="246" r="108" fill="url(#target-glow)"/>
+<g fill="none" stroke="#e1ff65" class="pulse"><circle cx="350" cy="246" r="61" opacity=".40"/><circle cx="350" cy="246" r="38" opacity=".7" stroke-dasharray="3 5"/><path d="M350 177v19m0 100v19m-69-69h19m100 0h19" opacity=".8"/></g>
+<path class="scan-line" d="M40 157h550" stroke="url(#beam)" stroke-width="2"/>
+<g fill="#fff" font-family="monospace" font-size="21" font-weight="700" letter-spacing="1.1">
+<text x="60" y="70">SCALP SURFACE</text><text x="59" y="442">HAIR FOLLICLES</text>
+</g>
+</g>
+</svg>

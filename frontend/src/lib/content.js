@@ -211,6 +211,15 @@ export const LAB_NOTES = [
     bannerImg: "/images/deodorant/hero.svg",
     strip: "#f4d348",
   },
+  {
+    slug: "emerging-scalp-care-technologies",
+    category: "FMCG",
+    topics: ["hair-care"],
+    cardTitle: "Emerging scalp-care technologies",
+    subtitle: "Hair care · Six patent signals to watch",
+    bannerImg: "/images/scalp-care/hero.svg",
+    strip: "#73dfbe",
+  },
 ];
 
 export const SERVICES = [

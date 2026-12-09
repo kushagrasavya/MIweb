@@ -1,0 +1,2 @@
+.scalp-care-report-host {display:block;cursor:auto;}
+html:has(.scalp-care-report-host), body:has(.scalp-care-report-host) {overflow-x:visible;background:#090d0d;scroll-padding-top:88px;}

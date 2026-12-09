@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
 
+import ScalpCareReport from "@/pages/ScalpCareReport";
 import DeodorantReport from "@/pages/DeodorantReport";
 import AntibodiesReport from "@/pages/AntibodiesReport";
 import LabNotes from "@/components/sections/LabNotes";
@@ -20,7 +21,7 @@ import ContactPage from "@/pages/ContactPage";
 import "@/App.css";
 
 function AppContent() {
-  const isReport = ["/lab-notes/deodorant-signals", "/lab-notes/next-generation-antibodies-part-1", "/lab-notes/fmcg-patent-landscape", "/case/fmcg-patent-landscape"].includes(useLocation().pathname);
+  const isReport = ["/lab-notes/emerging-scalp-care-technologies", "/lab-notes/deodorant-signals", "/lab-notes/next-generation-antibodies-part-1", "/lab-notes/fmcg-patent-landscape", "/case/fmcg-patent-landscape"].includes(useLocation().pathname);
   return (
     <div className="App">
 
@@ -31,6 +32,7 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/lab-notes" element={<LabNotes />} />
             <Route path="/lab-notes/deodorant-signals" element={<DeodorantReport />} />
+            <Route path="/lab-notes/emerging-scalp-care-technologies" element={<ScalpCareReport />} />
             <Route path="/lab-notes/fmcg" element={<LabNotes category="FMCG" />} />
             <Route path="/lab-notes/next-generation-antibodies-part-1" element={<AntibodiesReport />} />
             <Route path="/lab-notes/pharma" element={<LabNotes category="Pharma" />} />
