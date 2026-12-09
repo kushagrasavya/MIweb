@@ -22,7 +22,7 @@ function ResearchCard({ note }) {
       </div>
       <div className="p-7 pl-10 flex flex-col flex-1">
         <div className="eyebrow mb-5 !text-white/50">{note.subtitle}</div>
-        <h3 className="font-display text-2xl md:text-3xl leading-[1.05] mb-6">{note.cardTitle}</h3>
+        <h3 className="font-display text-2xl md:text-3xl leading-[1.05] mb-6">{note.slug === "emerging-scalp-care-technologies" ? note.cardTitle.split(/(scalp-care)/i).map((part, index) => /^scalp-care$/i.test(part) ? <span key={index} style={{ color: "#FFD43B" }}>{part}</span> : part) : note.cardTitle}</h3>
         <span className="mt-auto text-sm uppercase tracking-[0.2em] text-white/60 group-hover:text-white transition">Read the post</span>
       </div>
     </Link>
