@@ -212,6 +212,15 @@ export const LAB_NOTES = [
     strip: "#f4d348",
   },
   {
+    slug: "fragrance-activation-technologies",
+    category: "FMCG",
+    topics: ["home-care"],
+    cardTitle: "When Should Your Laundry Release Its Fragrance?",
+    subtitle: "9 Fragrance Activation Technologies in Laundry Care",
+    bannerImg: "/images/fragrance/hero.svg",
+    strip: "#e8f6a7",
+  },
+  {
     slug: "emerging-scalp-care-technologies",
     category: "FMCG",
     topics: ["hair-care"],

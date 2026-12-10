@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Challenge | InGenuityX × Vikram Solar</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  /* Vibrant red-orange accent */
+  --accent: #f05023; 
+  --accent-dark: #c93b16;
+  --dark: #030303;
+  --mid: #0a0a0a;
+  --light: #121212; 
+  --muted: rgba(255,255,255,0.6); 
+  --font: 'Outfit', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--dark); color:#fff; overflow-x:hidden; -webkit-font-smoothing: antialiased; }
+
+/* ─── SOLAR PANEL INTRO TRANSITION ───────────────────────── */
+#solar-intro {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; overflow: hidden;
+}
+.solar-panel {
+  position: absolute; top: 0; height: 100%; width: 50%;
+  background-color: #060a14;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px);
+  background-size: 80px 120px;
+  background-position: center;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+}
+.solar-panel.left { left: 0; border-right: 1px solid rgba(255,255,255,0.2); }
+.solar-panel.right { right: 0; border-left: 1px solid rgba(255,255,255,0.2); }
+
+.intro-text {
+  position: relative; z-index: 2;
+  font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 400;
+  color: #fff; letter-spacing: 1px;
+  animation: introTextFade 2.6s ease forwards;
+}
+.intro-text span { color: var(--accent); font-weight: 300; margin: 0 0.5rem; }
+
+#solar-intro.hide .solar-panel.left { transform: translateX(-100%); }
+#solar-intro.hide .solar-panel.right { transform: translateX(100%); }
+
+@keyframes introTextFade {
+  0% { opacity: 0; transform: scale(0.95); }
+  20% { opacity: 1; transform: scale(1); text-shadow: 0 0 30px rgba(240, 80, 35, 0.4); }
+  80% { opacity: 1; transform: scale(1); text-shadow: 0 0 30px rgba(240, 80, 35, 0.4); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+/* ─── KEYFRAMES ──────────────────────────────────────────── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes dotProg  { from { width:0%; } to { width:100%; } }
+@keyframes panIn    { from { transform:scale(1.08); } to { transform:scale(1); } }
+
+/* ─── SCROLL REVEAL & HOVER ──────────────────────────────── */
+.r  { opacity:0; transform:translateY(60px) scale(0.98); transition:opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.rl { opacity:0; transform:translateX(-60px) scale(0.98); transition:opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.rr { opacity:0; transform:translateX(60px) scale(0.98);  transition:opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.rs { opacity:0; transform:scale(.92); transition:opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.on { opacity:1 !important; transform:translate(0) scale(1) !important; }
+
+.d1 { transition-delay:.1s; } .d2 { transition-delay:.2s; }
+.d3 { transition-delay:.3s; } .d4 { transition-delay:.4s; }
+
+.hover-lift { transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease; }
+.hover-lift:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(240, 80, 35, 0.08); }
+
+/* ─── UTILITIES ──────────────────────────────────────────── */
+.eye { font-size:.75rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1.5rem; display:block; }
+.hed { font-size:clamp(2.8rem,5vw,5rem); font-weight:500; line-height:1.05; letter-spacing:-2px; margin-bottom:1.5rem; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.sub { font-size:1.1rem; font-weight:300; color:var(--muted); line-height:1.6; max-width:480px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+
+.btn-p { display:inline-block; padding:.9rem 2.5rem; background:var(--accent); color:#fff; border:none; border-radius:6px; font:600 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:all .4s ease; }
+.btn-p:hover { transform:scale(1.02); background:var(--accent-dark); box-shadow: 0 10px 20px rgba(240, 80, 35, 0.15); }
+.btn-g { display:inline-block; padding:.9rem 2.5rem; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:6px; font:500 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:all .4s ease; backdrop-filter: blur(5px); }
+.btn-g:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,0,0,0.4); }
+.btn-link { display:inline-block; padding:.9rem 1rem; background:transparent; color:rgba(255,255,255,0.8); border:none; font:500 .85rem/1 var(--font); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:all .4s ease; }
+.btn-link:hover { color:var(--accent); }
+
+/* ─── NAV ────────────────────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:100;
+  padding:1.5rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(3,3,3,.9) 0%,transparent 100%);
+  backdrop-filter: blur(5px);
+  opacity:0; animation:fadeIn 1s 3.2s ease forwards;
+}
+.nav-logos { display:flex; align-items:center; gap:2rem; }
+.ix-logo { text-decoration:none; display:flex; align-items:center; gap:.5rem; }
+.div-x { font-size:1rem; color:rgba(255,255,255,.2); font-weight:200; }
+.vs-logo { display:flex; align-items:center; gap:.5rem; }
+.vs-wordmark { display:flex; flex-direction:column; }
+.vs-wordmark .vs-name { font-size:1.05rem; font-weight:500; color:#fff; letter-spacing:.5px; line-height:1; }
+.vs-wordmark .vs-name span { color:var(--accent); }
+.vs-wordmark .vs-tagline { font-size:.45rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
+.nav-pill { background:var(--accent); font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#fff; padding:.5rem 1.2rem; border-radius:6px; cursor:pointer; transition:all 0.3s ease; }
+.nav-pill:hover { background:var(--accent-dark); }
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero { position:relative; width:100vw; height:100vh; overflow:hidden; display:flex; flex-direction:column; background:var(--dark); }
+.hero-bg { position:absolute; inset:0; width:100%; height:100vh; z-index:0; }
+.ml { position:absolute; inset:0; opacity:0; transition:opacity 1.5s ease; }
+.ml.on { opacity:1; }
+.ml video, .ml img { width:100%; height:100%; object-fit:cover; filter: brightness(0.8); }
+.hero-grad { position:absolute; inset:0; z-index:1; background:linear-gradient(to right, rgba(3,3,3,0.85) 0%, rgba(3,3,3,0.3) 60%, transparent 100%), linear-gradient(to top, rgba(3,3,3,0.6) 0%, transparent 40%); }
+
+.hero-content-wrapper { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:center; padding: 6rem 5rem 0; max-width:1400px; width:100%; margin:0 auto; opacity:0; animation:fadeIn 1s 3.2s ease forwards; }
+.hero-eyebrow { font-size:.85rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; }
+.hero-eyebrow::before { content:''; width:30px; height:2px; background:var(--accent); display:block; }
+
+.hw { position:relative; min-height:280px; display:block; margin-bottom:1.5rem; margin-top: 1rem; }
+.ch { position:absolute; top:0; left:0; font-size:clamp(2.2rem, 4vw, 3.8rem); font-weight:600; line-height:1.1; letter-spacing:-1.5px; opacity:0; transform:translateY(20px); transition:opacity 1s ease, transform 1s ease; max-width:850px; text-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+.ch.on { opacity:1; transform:translateY(0); }
+
+.hero-sub { position:relative; z-index:3; font-size:1.15rem; font-weight:300; color:rgba(255,255,255,0.9); max-width:500px; line-height:1.6; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+
+.hero-ctrl { position:relative; z-index:2; padding:3rem 5rem; display:flex; align-items:center; justify-content:space-between; max-width:1400px; width:100%; margin:0 auto; opacity:0; animation:fadeIn 1s 3.2s ease forwards; }
+.hero-ctas { display:flex; gap:1.25rem; align-items:center; flex-wrap: wrap; }
+.dots { display:flex; align-items:center; gap:.75rem; }
+.dot { width:40px; height:2px; background:rgba(255,255,255,.3); cursor:pointer; position:relative; padding:10px 0; background-clip:content-box; overflow:hidden; }
+.dot-f { position:absolute; top:10px; left:0; height:2px; width:0%; background:var(--accent); }
+.dot.run .dot-f { animation:dotProg 6s linear forwards; }
+
+/* ─── STATS BAR ──────────────────────────────────────────── */
+.stats-bar { background:var(--light); display:grid; grid-template-columns:repeat(4,1fr); padding:4rem 5rem; border-top:1px solid rgba(255,255,255,0.05); position:relative; z-index:10; }
+.stat { text-align:center; position:relative; }
+.stat:not(:last-child)::after { content:''; position:absolute; right:0; top:20%; height:60%; width:1px; background:rgba(255,255,255,0.05); }
+.stat-n { font-size:clamp(2.5rem,3.5vw,4rem); font-weight:500; line-height:1; letter-spacing:-2px; color:var(--accent); display:block; margin-bottom:.5rem; }
+.stat-l { font-size:.85rem; font-weight:400; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+
+/* ─── THE BRIEF (4 THEMES - GIANT TYPOGRAPHY) ══════════ */
+.themes { position:relative; background:var(--dark); padding:8rem 5rem; min-height:80vh; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+.themes-bg { position:absolute; inset:0; z-index:0; }
+.themes-bg img { width:100%; height:100%; object-fit:cover; filter:grayscale(20%) brightness(0.35); }
+.themes-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(to bottom, rgba(3,3,3,1) 0%, rgba(3,3,3,0.5) 50%, rgba(3,3,3,1) 100%); backdrop-filter:blur(2px); }
+
+.themes-intro { position:relative; z-index:2; text-align:center; margin-bottom:5rem; }
+.themes-intro .sub { margin: 0 auto; text-align:center; }
+.click-hint-global { font-size:0.85rem; color:var(--accent); font-weight:500; letter-spacing:0.15em; margin-top:1rem; display:block; animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; text-shadow: 0 0 10px rgba(240, 80, 35, 0.4); }
+  100% { opacity: 0.6; }
+}
+
+.giant-menu { position:relative; z-index:2; display:flex; flex-direction:column; gap:1.5rem; width:100%; max-width:1200px; align-items:center; }
+.giant-item { position:relative; display:flex; align-items:center; gap:1.5rem; cursor:pointer; transition:transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); padding:1rem 2rem; border-radius:12px; }
+.giant-num-box { display:flex; flex-direction:column; align-items:flex-end; }
+.giant-num { font-size:1.5rem; font-weight:300; color:var(--muted); font-family:serif; transition:color 0.4s; line-height:1; }
+.item-hint { font-size:0.65rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-top:0.25rem; opacity:0; transform:translateX(10px); transition:all 0.4s; }
+.giant-text { font-size:clamp(3rem, 6vw, 5rem); font-weight:600; letter-spacing:-2px; line-height:1; color:rgba(255,255,255,0.9); transition:all 0.4s cubic-bezier(0.25, 1, 0.5, 1); text-align:center; margin:0; }
+
+.giant-menu:hover .giant-item { opacity: 0.2; filter: blur(3px); }
+.giant-menu .giant-item:hover { opacity: 1; filter: blur(0); transform: scale(1.05); }
+.giant-item:hover .giant-text { color: var(--accent); text-shadow: 0 10px 40px rgba(240, 80, 35, 0.4); }
+.giant-item:hover .giant-num { color: var(--accent); }
+.giant-item:hover .item-hint { opacity: 1; transform: translateX(0); }
+
+/* Theme Detail Modal */
+.theme-modal { position:fixed; inset:0; z-index:9999; background:var(--dark); display:flex; flex-direction:column; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.6s ease; }
+.theme-modal.active { opacity:1; pointer-events:all; }
+.tm-bg { position:absolute; inset:0; z-index:0; }
+.tm-bg video { width:100%; height:100%; object-fit:cover; filter:brightness(0.5); }
+.tm-overlay { position:absolute; inset:0; background:linear-gradient(to right, rgba(3,3,3,0.95) 0%, rgba(3,3,3,0.6) 60%, transparent 100%); }
+.tm-close { position:absolute; top:3rem; right:4rem; width:50px; height:50px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; cursor:pointer; z-index:10; transition:all 0.3s; backdrop-filter:blur(5px); }
+.tm-close:hover { background:var(--accent); color:#fff; border-color:var(--accent); transform:rotate(90deg); }
+.tm-content { position:relative; z-index:2; padding:0 5rem; max-width:900px; transform:translateY(40px); transition:transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); transition-delay: 0.2s; }
+.theme-modal.active .tm-content { transform:translateY(0); }
+.tm-num { font-size:4rem; font-weight:200; color:rgba(255,255,255,0.2); line-height:1; margin-bottom:1rem; font-family:serif; display:block; }
+.tm-tag { font-size:.7rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; display:inline-block; }
+.tm-ttl { font-size:clamp(2.5rem, 4vw, 4rem); font-weight:600; line-height:1.1; letter-spacing:-1.5px; margin-bottom:1.5rem; color:#fff; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.tm-q { font-size:1.1rem; font-weight:300; color:rgba(255,255,255,1); line-height:1.6; border-left:2px solid var(--accent); padding-left:1.5rem; margin-bottom:1.5rem; max-width:750px; font-style: italic; }
+.tm-lbl { font-size:.75rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
+.tm-get { font-size:1rem; font-weight:300; color:rgba(255,255,255,1); margin-bottom:1.5rem; }
+.tm-chips { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom: 1rem;}
+.tm-chip { font-size:.7rem; font-weight:400; letter-spacing:.05em; padding:.4rem 1rem; border-radius:30px; background:rgba(255,255,255,.05); color:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(10px); }
+.tm-note { font-size:0.9rem; font-weight:300; color:var(--muted); font-style:italic; line-height:1.5; margin-top:1rem; max-width:700px; display:none; }
+
+/* ─── PROCESS (Interactive Diagonal w/ BG Video) ───────── */
+.process { position:relative; background:var(--dark); color:#fff; padding:8rem 5rem; border-top:1px solid rgba(255,255,255,0.05); overflow:hidden; }
+.process-bg { position:absolute; inset:0; z-index:0; }
+.process-bg video { width:100%; height:100%; object-fit:cover; filter:brightness(0.7); }
+.process-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(to bottom, rgba(3,3,3,0.9) 0%, rgba(3,3,3,0.3) 50%, rgba(3,3,3,0.9) 100%); backdrop-filter:blur(2px); }
+
+.proc-hd { position:relative; z-index:2; text-align:center; margin-bottom:6rem; }
+.proc-hd .eye { display:inline-block; }
+
+.sprint-container { position:relative; z-index:2; width:100%; max-width:1000px; margin:0 auto; display:flex; flex-direction:column; align-items:center; }
+
+.timeline-wrapper { 
+  position: relative; 
+  width: 85%; 
+  max-width: 900px; 
+  height: 2px; 
+  background: linear-gradient(to right, transparent, rgba(240, 80, 35, 0.4) 10%, rgba(240, 80, 35, 0.4) 90%, transparent); 
+  transform: rotate(-9deg); 
+  margin: 140px auto 160px; 
+}
+
+.timeline-node { 
+  position: absolute; 
+  top: -30px; 
+  width: 100px; 
+  margin-left: -50px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  cursor: pointer; 
+  transform: rotate(9deg); 
+  transform-origin: 50% 30px; 
+}
+.timeline-node[data-id="0"] { left: 0%; }
+.timeline-node[data-id="1"] { left: 25%; }
+.timeline-node[data-id="2"] { left: 50%; }
+.timeline-node[data-id="3"] { left: 75%; }
+.timeline-node[data-id="4"] { left: 100%; }
+
+.node-circle { width:60px; height:60px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); background:rgba(10,10,10,0.6); display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:500; transition:all 0.4s cubic-bezier(0.25, 1, 0.5, 1); color:rgba(255,255,255,0.7); position:relative; z-index:2; box-shadow:0 10px 20px rgba(0,0,0,0.5); backdrop-filter:blur(8px); }
+.timeline-node:hover .node-circle, .timeline-node.active .node-circle { border-color:var(--accent); background:var(--accent); color:#fff; transform:scale(1.15); box-shadow:0 0 30px rgba(240, 80, 35, 0.4); }
+.node-label { margin-top:1.25rem; font-size:.8rem; font-weight:500; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:0.1em; transition:color 0.4s; }
+.timeline-node:hover .node-label, .timeline-node.active .node-label { color:var(--accent); text-shadow:0 0 10px rgba(240, 80, 35, 0.5); }
+
+.sprint-details-box { background:rgba(10,10,10,0.7); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:3rem; text-align:center; max-width:600px; width:100%; margin:4rem auto 0; min-height:160px; display:flex; flex-direction:column; justify-content:center; transition:opacity 0.3s ease, transform 0.3s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter:blur(15px); }
+.sprint-details-box.fade { opacity:0; transform:translateY(10px); }
+.sd-wk { font-size:.7rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; }
+.sd-tt { font-size:2rem; font-weight:500; letter-spacing:-1px; margin-bottom:.75rem; color:#fff; }
+.sd-bd { font-size:1.05rem; font-weight:300; color:rgba(255,255,255,0.9); line-height:1.6; }
+
+
+/* ─── MENTORSHIP & INTERACTION (SPLIT LAYOUT) ────────────── */
+.split-section { display: flex; min-height: 100vh; border-top: 1px solid rgba(255,255,255,0.05); background: var(--dark); }
+.split-left { width: 50%; padding: 8rem 6rem; display: flex; flex-direction: column; justify-content: center; }
+.split-right { width: 50%; position: relative; overflow: hidden; }
+.split-right img, .split-right video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+.split-section:hover .split-right img, .split-section:hover .split-right video { transform: scale(1.05); }
+
+.ment-list { display: flex; flex-direction: column; gap: 3.5rem; margin-top: 2rem; }
+.ment-list-item { display: flex; gap: 1.5rem; align-items: flex-start; }
+.ment-list-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(240, 80, 35, 0.1); border: 1px solid rgba(240, 80, 35, 0.3); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; box-shadow: 0 5px 15px rgba(240, 80, 35, 0.1); }
+.ment-list-icon svg { width: 22px; height: 22px; }
+.ment-list-text h4 { font-size: 1.25rem; font-weight: 500; color: #fff; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+.ment-list-text p { font-size: 0.95rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+
+
+/* ─── CLOSING CTA (FULL WIDTH BACKGROUND) ───────────── */
+.cta-section { position: relative; background: var(--dark); min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 6rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.cta-bg { position: absolute; inset: 0; z-index: 0; }
+.cta-bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) brightness(0.3); transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+.cta-section:hover .cta-bg img { transform: scale(1.05); }
+.cta-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(3,3,3,1) 0%, rgba(3,3,3,0.4) 50%, rgba(3,3,3,0.8) 100%); }
+
+.cta-content { position: relative; z-index: 2; max-width: 900px; display: flex; flex-direction: column; align-items: center; }
+.cta-content .eye { margin-bottom: 1rem; }
+.cta-content .hed { font-size: clamp(3rem, 6vw, 5.5rem); margin-bottom: 1.5rem; }
+.cta-content .sub { font-size: 1.25rem; margin-bottom: 3.5rem; max-width: 600px; }
+
+/* Large Mega Button for CTA */
+.btn-mega { display: inline-block; padding: 1.25rem 3.5rem; background: var(--accent); color: #fff; border: none; border-radius: 8px; font: 600 1.1rem/1 var(--font); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .4s ease; box-shadow: 0 10px 30px rgba(240, 80, 35, 0.2); }
+.btn-mega:hover { transform: scale(1.03); background: var(--accent-dark); box-shadow: 0 15px 40px rgba(240, 80, 35, 0.4); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width:1024px) {
+  nav { padding:1.25rem 2rem; } .nav-pill { display:none; }
+  .hero-content-wrapper, .hero-ctrl { padding-left:2rem; padding-right:2rem; }
+  .hw { min-height: 240px; }
+  .ch { font-size: clamp(2rem, 5vw, 3.2rem); }
+  .tm-content { padding: 0 2rem; }
+  .tm-close { top: 1.5rem; right: 1.5rem; }
+  .giant-item { flex-direction:column; align-items:center; gap:0.5rem; }
+  .giant-num-box { align-items:center; }
+  .giant-text { font-size: 2.5rem; }
+  
+  .timeline-wrapper { height: auto; flex-direction: column; align-items: flex-start; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,0.1); margin-left: 1rem; width: auto; background: none; transform: none; margin: 2rem 1rem; }
+  .timeline-node { position: relative; top: 0; left: 0 !important; margin: 2rem 0 0 0 !important; transform: none; transform-origin: center; width: 100%; flex-direction: row; gap: 1rem; }
+  .timeline-node[data-id="0"] { margin-top: 0 !important; }
+  .node-label { margin-top: 0; }
+  
+  .split-section { flex-direction: column; }
+  .split-left, .split-right { width: 100%; }
+  .split-left { padding: 5rem 3rem; }
+  .split-right { height: 50vh; min-height: 400px; }
+  
+  .stats-bar { grid-template-columns:repeat(2,1fr); gap:2rem; }
+  .stat:not(:last-child)::after { display:none; }
+}
+@media (max-width:768px) {
+  .hero-content-wrapper { padding-top: 5rem; }
+  .hw { min-height: 200px; }
+  .ch { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.15; }
+  .split-left { padding: 4rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ SOLAR PANEL INTRO ══════════ -->
+<div id="solar-intro">
+  <div class="solar-panel left"></div>
+  <div class="solar-panel right"></div>
+  <div class="intro-text">InGenuityX <span>×</span> Vikram Solar</div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <div class="nav-logos">
+    <a href="#" class="ix-logo">
+      <svg width="140" height="38" viewBox="0 0 140 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="24" font-family="Outfit, sans-serif" font-size="19" font-weight="200" fill="#ffffff" letter-spacing="-0.5">InGenuity</text>
+        <line x1="0" y1="28" x2="96" y2="28" stroke="var(--accent)" stroke-width="1"/>
+        <line x1="100" y1="18" x2="108" y2="18" stroke="var(--accent)" stroke-width="1.5"/>
+        <path d="M127 6 L136 6 L136 15 L130 9 Z" fill="var(--accent)"/>
+        <path d="M113 24 L122 24 L122 33 L116 27 Z" fill="var(--accent)" transform="rotate(180,117.5,28.5)"/>
+        <path d="M113 6 L113 15 L122 6 Z" fill="var(--accent-dark)" opacity=".8"/>
+        <path d="M127 33 L136 24 L136 33 Z" fill="var(--accent-dark)" opacity=".8"/>
+        <line x1="114" y1="7" x2="135" y2="32" stroke="var(--accent)" stroke-width="1"/>
+        <line x1="135" y1="7" x2="114" y2="32" stroke="var(--accent)" stroke-width="1"/>
+      </svg>
+    </a>
+    <span class="div-x">|</span>
+    <div class="vs-logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17 17 C17 17 10 14 9 8 C8.5 5 10 3 12 3 C15 3 18 7 17 17Z" fill="var(--accent)"/>
+        <path d="M17 17 C17 17 20 10 26 9 C29 8.5 31 10 31 12 C31 15 27 18 17 17Z" fill="var(--accent)"/>
+        <path d="M17 17 C17 17 24 20 25 26 C25.5 29 24 31 22 31 C19 31 16 27 17 17Z" fill="var(--accent)"/>
+        <path d="M17 17 C17 17 14 24 8 25 C5 25.5 3 24 3 22 C3 19 7 16 17 17Z" fill="var(--accent)"/>
+        <circle cx="17" cy="17" r="2" fill="var(--dark)"/>
+      </svg>
+      <div class="vs-wordmark">
+        <span class="vs-name">vikram<span>solar</span></span>
+        <span class="vs-tagline">Creating Climate for Change</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-pill hover-lift">Proposed Challenge</div>
+</nav>
+
+<!-- ══════════ FULL PAGE HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grad"></div>
+    <div class="ml on" id="m0">
+      <img src="image-2.png" alt="Vikram Solar Factory Overview">
+    </div>
+    <div class="ml" id="m2">
+      <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?q=80&w=2400&auto=format&fit=crop" alt="Students studying solar panels">
+    </div>
+    <div class="ml" id="m1">
+      <img src="image (6).png" alt="Vikram Solar Technology">
+    </div>
+    
+  </div>
+
+  <div class="hero-content-wrapper">
+    <div class="hero-eyebrow">InGenuityX × Vikram Solar</div>
+    <div class="hw" id="hw">
+      <h1 class="ch on" id="c0"><span style="color:var(--accent);">Vikram Solar</span> already<br>leads India's energy.<br>Let young India write<br>the next chapter.</h1>
+      <h1 class="ch" id="c1">Don't just inspire<br>Young India. Put a<br>real question in<br>front of them.</h1>
+      <h1 class="ch" id="c2">If the next energy<br>breakthrough starts,<br>it starts right here.</h1>
+    </div>
+    <p class="hero-sub">A proposed six-week innovation challenge connecting Vikram Solar's real strategic questions with India's sharpest young minds.</p>
+  </div>
+
+  <div class="hero-ctrl">
+    <div class="hero-ctas">
+      <a href="#themes" class="btn-p">See challenges</a>
+      <a href="#contact" class="btn-g">Register With Us</a>
+      <a href="#process" class="btn-link">How it works</a>
+    </div>
+    <div class="dots" id="dots">
+      <div class="dot run" data-i="0"><div class="dot-f"></div></div>
+      <div class="dot"    data-i="1"><div class="dot-f"></div></div>
+      <div class="dot"    data-i="2"><div class="dot-f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS BAR ══════════ -->
+<div class="stats-bar">
+  <div class="stat r"><span class="stat-n" data-target="3200">0</span><span class="stat-l">Students</span></div>
+  <div class="stat r d2"><span class="stat-n" data-target="100">0</span><span class="stat-l">Shortlisted</span></div>
+  <div class="stat r d3"><span class="stat-n" data-target="12">0</span><span class="stat-l">Challenges</span></div>
+  <div class="stat r d4"><span class="stat-n" data-target="6">0</span><span class="stat-l">Weeks</span></div>
+</div>
+
+<!-- ══════════ THE BRIEF (4 THEMES - GIANT TYPOGRAPHY) ══════════ -->
+<section id="themes" class="themes">
+  <div class="themes-bg">
+    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?q=80&w=2400&auto=format&fit=crop" alt="Solar Farm Sunset Background">
+  </div>
+  <div class="themes-overlay"></div>
+
+  <div class="themes-intro">
+    <p class="eye r">The Brief</p>
+    <h2 class="hed r d1">Four questions.<br>Real stakes.</h2>
+    <span class="click-hint-global r d2">CLICK THE THEMES BELOW TO GET FULL DETAILS ↗</span>
+  </div>
+
+  <div class="giant-menu r d3">
+    <div class="giant-item" onclick="openTheme(0)">
+      <div class="giant-num-box">
+        <span class="giant-num">01.</span>
+        <span class="item-hint">Click to get details</span>
+      </div>
+      <h3 class="giant-text">Factory After Next</h3>
+    </div>
+    <div class="giant-item" onclick="openTheme(1)">
+      <div class="giant-num-box">
+        <span class="giant-num">02.</span>
+        <span class="item-hint">Click to get details</span>
+      </div>
+      <h3 class="giant-text">Beyond the Panel</h3>
+    </div>
+    <div class="giant-item" onclick="openTheme(2)">
+      <div class="giant-num-box">
+        <span class="giant-num">03.</span>
+        <span class="item-hint">Click to get details</span>
+      </div>
+      <h3 class="giant-text">Solar's Dirty Secret</h3>
+    </div>
+    <div class="giant-item" onclick="openTheme(3)">
+      <div class="giant-num-box">
+        <span class="giant-num">04.</span>
+        <span class="item-hint">Click to get details</span>
+      </div>
+      <h3 class="giant-text">Solar for the Next Billion</h3>
+    </div>
+  </div>
+
+  <!-- Interactive Modal for Details -->
+  <div id="theme-modal" class="theme-modal">
+    <div class="tm-close" onclick="closeTheme()">✕</div>
+    <div class="tm-bg">
+      <video id="tm-vid" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=2400&auto=format&fit=crop"></video>
+      <div class="tm-overlay"></div>
+    </div>
+    <div class="tm-content">
+      <span class="tm-num" id="tm-num">01</span>
+      <div class="tm-tag" id="tm-tag">Operational Innovation</div>
+      <h3 class="tm-ttl" id="tm-ttl">Factory After Next</h3>
+      <p class="tm-q" id="tm-q">"How can AI and data make Vikram's manufacturing smarter as capacity scales to 10 GW and beyond?"</p>
+      <div class="tm-lbl">Vikram gets</div>
+      <div class="tm-get" id="tm-get">Operational innovation + real pilot concepts</div>
+      
+      <div class="tm-lbl" id="tm-chip-title" style="display:none; margin-top:2rem;">Areas to attack</div>
+      <div class="tm-chips" id="tm-chips"></div>
+      
+      <p class="tm-note" id="tm-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROCESS (Interactive Diagonal w/ BG Video) ══════════ -->
+<section id="process" class="process">
+  <div class="process-bg">
+    <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2400&auto=format&fit=crop">
+      <source src="https://cdn.pixabay.com/video/2020/04/09/35815-408990390_large.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="process-overlay"></div>
+
+  <div class="proc-hd">
+    <p class="eye r">How It Works</p>
+    <h2 class="hed r d1">A six-week sprint.</h2>
+    <span class="click-hint-global r d2" style="font-size:0.75rem;">CLICK THE STAGE NUMBERS BELOW TO GET FULL DETAILS ↗</span>
+  </div>
+  
+  <div class="sprint-container r d3">
+    <div class="timeline-wrapper">
+      <div class="timeline-connector"></div>
+      
+      <div class="timeline-node active" data-id="0">
+        <div class="node-circle">01</div>
+        <div class="node-label">Brief</div>
+      </div>
+      <div class="timeline-node" data-id="1">
+        <div class="node-circle">02</div>
+        <div class="node-label">Research</div>
+      </div>
+      <div class="timeline-node" data-id="2">
+        <div class="node-circle">03</div>
+        <div class="node-label">Build</div>
+      </div>
+      <div class="timeline-node" data-id="3">
+        <div class="node-circle">04</div>
+        <div class="node-label">Submit</div>
+      </div>
+      <div class="timeline-node" data-id="4">
+        <div class="node-circle">05</div>
+        <div class="node-label">Present</div>
+      </div>
+    </div>
+
+    <!-- Dynamic Details Box -->
+    <div class="sprint-details-box" id="sprint-box">
+      <div class="sd-wk" id="sd-wk">Week 1</div>
+      <div class="sd-tt" id="sd-tt">Brief</div>
+      <div class="sd-bd" id="sd-bd">Align and launch. Context shared, brief confirmed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CHALLENGE DNA & MENTORSHIP (SPLIT LAYOUT) ══════════ -->
+<section id="mentorship">
+  
+  <!-- Split Section 1: Intro + Video -->
+  <div class="split-section">
+    <div class="split-left">
+      <div class="r">
+        <p class="eye">Your Role in the Room</p>
+        <h2 class="hed">Mentorship.<br>Interaction.<br>Presentation.</h2>
+        <p class="sub">This is where Vikram Solar steps in — not as a passive audience, but as the guiding force shaping what participants build.</p>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="rs" style="height:100%; width:100%;">
+        <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2400&auto=format&fit=crop">
+          <source src="prep.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split Section 2: Details + Mentorship Work Image -->
+  <div class="split-section">
+    <div class="split-left">
+      <div class="ment-list">
+        
+        <div class="ment-list-item r d1">
+          <div class="ment-list-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="ment-list-text">
+            <h4>Mentorship</h4>
+            <p>You nominate the experts. We schedule two structured touchpoints.</p>
+          </div>
+        </div>
+
+        <div class="ment-list-item r d2">
+          <div class="ment-list-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <div class="ment-list-text">
+            <h4>Building</h4>
+            <p>Concepts are grounded in Vikram Solar's actual context — not hypotheticals.</p>
+          </div>
+        </div>
+
+        <div class="ment-list-item r d3">
+          <div class="ment-list-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="ment-list-text">
+            <h4>Live Interaction</h4>
+            <p>A Q&A with domain experts in Week 3 gives you a first read on ideas forming.</p>
+          </div>
+        </div>
+
+        <div class="ment-list-item r d4">
+          <div class="ment-list-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h20v14H2z"/><path d="M8 21h8"/><path d="M12 17v4"/>
+            </svg>
+          </div>
+          <div class="ment-list-text">
+            <h4>Presentation</h4>
+            <p>Shortlisted teams present directly to Vikram Solar leadership. You decide what's worth taking forward.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="rs" style="height:100%; width:100%;">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2400&auto=format&fit=crop" alt="Students building concepts" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSING CTA (FULL WIDTH BACKGROUND) ══════════ -->
+<section id="contact" class="cta-section">
+  <div class="cta-bg">
+    <img src="https://images.unsplash.com/photo-1509391366360-1e97d5259d52?q=80&w=2400&auto=format&fit=crop" alt="Solar Arrays" loading="lazy">
+    <div class="cta-overlay"></div>
+  </div>
+  <div class="cta-content r">
+    <p class="eye">Start the conversation</p>
+    <h2 class="hed">Which question<br>do we solve?</h2>
+    <p class="sub">We've built the framework. All we need now is a conversation.</p>
+    <a href="mailto:hello@ingenuityx.com" class="btn-mega">Discuss Collaboration</a>
+  </div>
+</section>
+
+<script>
+/* ── Solar Panel Doors Intro ─────────────────────────────── */
+window.addEventListener('load', () => {
+  const intro = document.getElementById('solar-intro');
+  // At 2.5s, the text finishes animating. Slide the doors open.
+  setTimeout(() => {
+    intro.classList.add('hide');
+  }, 2500); 
+  // After slide completes, remove from DOM
+  setTimeout(() => intro.remove(), 3700);
+});
+
+/* ── Hero Video Controller ───────────────────────────────── */
+(function(){
+  const D = 8000;
+  const ms = [document.getElementById('m0'),document.getElementById('m1'),document.getElementById('m2')];
+  const hs = [document.getElementById('c0'),document.getElementById('c1'),document.getElementById('c2')];
+  const dots = document.querySelectorAll('.dot');
+  let cur=0, timer=null;
+
+  function go(idx){
+    ms[cur].classList.remove('on'); hs[cur].classList.remove('on');
+    dots[cur].classList.remove('run');
+    
+    const f=dots[cur].querySelector('.dot-f');
+    f.style.animation='none'; f.offsetHeight;
+    
+    cur=idx;
+    ms[cur].classList.add('on'); hs[cur].classList.add('on');
+    dots[cur].classList.add('run');
+    
+    const vid = ms[cur].querySelector('video');
+    if(vid) vid.currentTime = 0;
+
+    const nf=dots[cur].querySelector('.dot-f');
+    nf.style.animation=''; nf.style.animation=`dotProg ${D/1000}s linear forwards`;
+  }
+  
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{ clearInterval(timer); go(i); start(); }));
+  function start(){ timer=setInterval(()=>go((cur+1)%ms.length),D); }
+  
+  // Wait for the solar panel intro to open before starting progress (3.2s)
+  setTimeout(() => {
+    dots[0].querySelector('.dot-f').style.animation=`dotProg ${D/1000}s linear forwards`;
+    start();
+  }, 3200);
+})();
+
+/* ── Scroll Reveal ───────────────────────────────────────── */
+(function(){
+  const els=document.querySelectorAll('.r,.rl,.rr,.rs');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.1, rootMargin:'0px 0px -50px 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* ── Stats Counter ───────────────────────────────────────── */
+(function(){
+  const finals={ 3200:'3,200+', 100:'100+', 12:'12', 6:'6' };
+  const els=document.querySelectorAll('.stat-n[data-target]');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const el=entry.target, target=+el.dataset.target, fin=finals[target]||String(target);
+      const dur=1600, step=16, inc=target/(dur/step);
+      let c=0;
+      const t=setInterval(()=>{
+        c=Math.min(c+inc,target);
+        if(c>=target){ el.textContent=fin; clearInterval(t); }
+        else{ const v=Math.round(c); el.textContent=v>=1000?v.toLocaleString('en-IN'):v; }
+      },step);
+      io.unobserve(el);
+    });
+  },{threshold:.5});
+  els.forEach(el=>io.observe(el));
+})();
+
+/* ── Theme Giant Interaction Logic ───────────────────────── */
+const themeData = [
+  {
+    num: '01',
+    tag: 'Operational Innovation',
+    ttl: 'Factory After Next',
+    q: '"How can AI and data make Vikram\'s manufacturing smarter as capacity scales to 10 GW and beyond?"',
+    get: 'Operational innovation + real pilot concepts',
+    vid: 'https://cdn.pixabay.com/video/2021/08/04/83864-584752627_large.mp4',
+    poster: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2400&auto=format&fit=crop',
+    chips: [],
+    note: ''
+  },
+  {
+    num: '02',
+    tag: 'Business Growth',
+    ttl: 'Beyond the Panel',
+    q: '"What happens when Vikram stops selling a product and starts selling an outcome for homes and institutions?"',
+    get: 'New businesses / growth options',
+    vid: 'https://cdn.pixabay.com/video/2023/10/22/185984-876805872_large.mp4',
+    poster: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2400&auto=format&fit=crop',
+    chips: [],
+    note: ''
+  },
+  {
+    num: '03',
+    tag: 'Circularity + ESG',
+    ttl: "Solar's Dirty Secret",
+    q: '"A solar module generates clean electricity for decades. But can we redesign its entire life — manufacture, packaging, installation, repair, reuse and end-of-life — so almost nothing becomes waste?"',
+    get: 'Circularity + technology + ESG leadership',
+    vid: 'https://cdn.pixabay.com/video/2022/10/24/136154-764027763_large.mp4',
+    poster: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2400&auto=format&fit=crop',
+    chips: ['Manufacturing scrap', 'Silver/copper recovery', 'Glass recycling', 'Encapsulants', 'Module repair', 'Second life', 'Traceability', 'Low-carbon mfg.', 'Water', 'Packaging'],
+    note: "Vikram's group entity VSL Recycle Services may offer an interesting strategic bridge here."
+  },
+  {
+    num: '04',
+    tag: 'National Impact',
+    ttl: 'Solar for the Next Billion',
+    q: '"What problem affecting 100 million Indians becomes solvable when cheap solar + storage + intelligence come together?"',
+    get: 'National impact + brand + Chairman legacy',
+    vid: 'https://cdn.pixabay.com/video/2023/11/09/188445-882898492_large.mp4',
+    poster: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?q=80&w=2400&auto=format&fit=crop',
+    chips: [],
+    note: 'What happens when solar stops being infrastructure and becomes a problem-solving platform?'
+  }
+];
+
+const modal = document.getElementById('theme-modal');
+const mVid = document.getElementById('tm-vid');
+
+function openTheme(idx) {
+  const data = themeData[idx];
+  document.getElementById('tm-num').textContent = data.num;
+  document.getElementById('tm-tag').textContent = data.tag;
+  document.getElementById('tm-ttl').textContent = data.ttl;
+  document.getElementById('tm-q').textContent = data.q;
+  document.getElementById('tm-get').textContent = data.get;
+  
+  const chipContainer = document.getElementById('tm-chips');
+  const chipTitle = document.getElementById('tm-chip-title');
+  chipContainer.innerHTML = '';
+  
+  if (data.chips.length > 0) {
+    chipTitle.style.display = 'block';
+    data.chips.forEach(c => {
+      let span = document.createElement('span');
+      span.className = 'tm-chip';
+      span.textContent = c;
+      chipContainer.appendChild(span);
+    });
+  } else {
+    chipTitle.style.display = 'none';
+  }
+
+  const noteEl = document.getElementById('tm-note');
+  if (data.note) {
+    noteEl.textContent = data.note;
+    noteEl.style.display = 'block';
+  } else {
+    noteEl.style.display = 'none';
+  }
+
+  mVid.poster = data.poster;
+  mVid.src = data.vid;
+  document.body.style.overflow = 'hidden';
+  modal.classList.add('active');
+}
+
+function closeTheme() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+  setTimeout(() => mVid.src = '', 600);
+}
+
+/* ── Sprint Process Interaction ──────────────────────────── */
+(function(){
+  const data = [
+    { wk: 'Week 1', tt: 'Brief', bd: 'Align and launch. Context shared, brief confirmed.' },
+    { wk: 'Week 2', tt: 'Research', bd: 'Deep dive into the problem space and initial mapping.' },
+    { wk: 'Weeks 3–4', tt: 'Build', bd: 'Concept development, prototyping, and active mentor input.' },
+    { wk: 'Week 5', tt: 'Submit', bd: 'Submissions close. Best work shortlisted by evaluators.' },
+    { wk: 'Week 6', tt: 'Present', bd: 'Finals presented directly to Vikram Solar leadership.' }
+  ];
+  
+  const nodes = document.querySelectorAll('.timeline-node');
+  const box = document.getElementById('sprint-box');
+  const dWk = document.getElementById('sd-wk');
+  const dTt = document.getElementById('sd-tt');
+  const dBd = document.getElementById('sd-bd');
+
+  nodes.forEach(node => {
+    node.addEventListener('click', () => {
+      nodes.forEach(n => n.classList.remove('active'));
+      node.classList.add('active');
+      
+      const id = node.getAttribute('data-id');
+      const info = data[id];
+      
+      box.classList.add('fade');
+      setTimeout(() => {
+        dWk.textContent = info.wk;
+        dTt.textContent = info.tt;
+        dBd.textContent = info.bd;
+        box.classList.remove('fade');
+      }, 300);
+    });
+  });
+})();
+</script>
+</body>
+</html>

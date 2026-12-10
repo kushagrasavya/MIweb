@@ -1,0 +1,2 @@
+.fragrance-report-host { display: block; cursor: auto; }
+html:has(.fragrance-report-host), body:has(.fragrance-report-host) { overflow-x: clip; background: #0b1329; }

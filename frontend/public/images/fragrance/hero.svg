@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 422" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">How touch-triggered fragrance capsules work on fabric</title>
+  <desc id="hero-desc">An intact perfume capsule rests on woven fibres. When the fabric is rubbed, the capsule shell breaks and perfume is released. The diagram is schematic.</desc>
+  <defs>
+    <linearGradient id="delivery-card" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eff6f2"/></linearGradient>
+    <linearGradient id="delivery-weft"><stop stop-color="#24433c"/><stop offset=".48" stop-color="#82b4a0"/><stop offset="1" stop-color="#31564c"/></linearGradient>
+    <linearGradient id="delivery-warp" x2="0" y2="1"><stop stop-color="#9fcdb6"/><stop offset=".42" stop-color="#5d9987"/><stop offset="1" stop-color="#315c51"/></linearGradient>
+    <radialGradient id="delivery-core" cx=".36" cy=".27" r=".82"><stop stop-color="#f5ffbd"/><stop offset=".45" stop-color="#c7de7a"/><stop offset="1" stop-color="#708a48"/></radialGradient>
+    <radialGradient id="delivery-glow"><stop stop-color="#ead27c" stop-opacity=".35"/><stop offset="1" stop-color="#ead27c" stop-opacity="0"/></radialGradient>
+    <pattern id="delivery-woven" width="36" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 7.5h36M0 22.5h36" stroke="#122521" stroke-width="12"/>
+      <path d="M0 7.5h36M0 22.5h36" stroke="#518475" stroke-width="10"/>
+      <path d="M9 0v30M27 0v30" stroke="url(#delivery-warp)" stroke-width="13"/>
+      <path d="M2 7.5h14M20 22.5h14" stroke="url(#delivery-weft)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M2 5.5h14M20 20.5h14M26 0v14M8 15v15" stroke="#bdedce" opacity=".34" stroke-width="1.2"/>
+    </pattern>
+    <clipPath id="delivery-fabric-clip"><rect width="224" height="67" rx="12" /></clipPath>
+    <g id="delivery-fabric">
+      <rect y="12" width="224" height="67" rx="12" fill="#102622" stroke="#507d6b"/>
+      <rect width="224" height="67" rx="12" fill="url(#delivery-woven)" stroke="#89b8a2"/>
+      <path d="M5 50Q58 58 108 49T219 50" fill="none" stroke="#bfe4d2" stroke-width="3" opacity=".26" clip-path="url(#delivery-fabric-clip)"/>
+    </g>
+    <marker id="delivery-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#976111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+
+  <text x="20" y="38" fill="#14674e" font-size="18" font-weight="750" textLength="293" lengthAdjust="spacing">TOUCH-TRIGGERED SCENT RELEASE</text>
+  <rect x="12" y="57" width="268" height="307" rx="20" fill="url(#delivery-card)" stroke="#a8c2b5"/>
+  <rect x="310" y="57" width="268" height="307" rx="20" fill="url(#delivery-card)" stroke="#91b7a0"/>
+  <path d="M280 193h27" stroke="#976111" stroke-width="2.5" marker-end="url(#delivery-arrow)"/>
+
+  <g text-anchor="middle">
+    <text x="146" y="98" fill="#102d26" font-size="23" font-weight="760">After laundering</text>
+    <text x="444" y="98" fill="#102d26" font-size="23" font-weight="760">When fabric rubs</text>
+  </g>
+
+  <use href="#delivery-fabric" x="34" y="247"/>
+  <use href="#delivery-fabric" x="332" y="247"/>
+  <g aria-hidden="true">
+    <ellipse cx="147" cy="248" rx="45" ry="11" fill="#102522" opacity=".64"/>
+    <circle cx="146" cy="197" r="51" fill="#8fb891" fill-opacity=".16" stroke="#567d55" stroke-width="3"/>
+    <circle cx="146" cy="197" r="40.5" fill="url(#delivery-core)" stroke="#e7f5a9" stroke-width="1.1"/>
+    <path d="M115 179q12-22 35-20" fill="none" stroke="#f6ffde" stroke-width="3" stroke-linecap="round" opacity=".74"/>
+    <path d="M156 184c-3 6-11 13-11 21a11 11 0 0 0 22 0c0-8-8-15-11-21Z" fill="#fff9bb" fill-opacity=".7"/>
+    <path d="M111 153l-24-23H62" stroke="#567d55" fill="none" stroke-width="1.5"/>
+    <circle cx="111" cy="153" r="2.5" fill="#102d26"/>
+    <text x="52" y="125" fill="#2d5143" font-size="14">Capsule shell</text>
+    <path d="M164 205l36 9h40" stroke="#7a6318" fill="none" stroke-width="1.5"/>
+    <circle cx="164" cy="205" r="2.5" fill="#102d26"/>
+    <text x="192" y="233" fill="#604b09" font-size="14">Perfume core</text>
+
+    <circle cx="448" cy="172" r="72" fill="url(#delivery-glow)"/>
+    <ellipse cx="447" cy="248" rx="47" ry="11" fill="#102522" opacity=".64"/>
+    <path d="M437 176A46 46 0 0 0 390 220a43 43 0 0 0 49 34l-10-20 11-14-15-16Z"
+      fill="#8fb891" fill-opacity=".25" stroke="#527d53" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M451 177a46 46 0 0 1 43 43c-4 25-20 32-43 34l9-20-11-14 16-16Z"
+      fill="#8fb891" fill-opacity=".25" stroke="#527d53" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M439 231q8-13 15 0l6 11a11 11 0 0 1-22 0Z" fill="#d3e588" opacity=".9"/>
+    <path d="M384 201h-36m153 0h36" stroke="#976111" stroke-width="2" marker-end="url(#delivery-arrow)"/>
+    <path d="M445 198q-21-30-3-57m16 55q12-18 24-25" stroke="#976111" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+    <g fill="#d29124" stroke="#925d15" stroke-width=".7">
+      <circle cx="433" cy="159" r="4"/><circle cx="449" cy="151" r="5"/><circle cx="461" cy="131" r="3.8"/>
+      <circle cx="475" cy="156" r="3"/><circle cx="483" cy="137" r="3.3"/><circle cx="428" cy="133" r="2.8"/>
+      <circle cx="449" cy="119" r="2.5"/><circle cx="501" cy="157" r="2.3"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#193c31" font-size="17" font-weight="650">
+    <text x="146" y="346">Capsule rests on fabric</text>
+    <text x="444" y="346">Shell breaks, scent escapes</text>
+  </g>
+  <text x="20" y="398" fill="#465c53" font-size="14">Example mechanism · Schematic, not to scale</text>
+</svg>

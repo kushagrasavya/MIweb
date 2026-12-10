@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InGenuityX | Vikram Solar Innovation Challenge</title>
+    <!-- Fonts: Editorial Serif and Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --base-dark: #0a0a0a;
+            --base-light: #f5f3ef; /* Cream */
+            --sun-orange: #ff6b00;
+            --brand-red: #d92323;
+            --text-light: #ffffff;
+            --text-dim: #888888;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--base-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* --- Noise Overlay for Cinematic Feel --- */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s, color 0.3s;
+        }
+        nav.scrolled {
+            background: var(--base-dark);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        nav.light-mode {
+            background: var(--base-light);
+            color: var(--base-dark);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .logo { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; }
+        .pill { 
+            border: 1px solid currentColor; 
+            padding: 0.4rem 1rem; 
+            border-radius: 50px; 
+            font-size: 0.85rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- 1. Hero: The Sunrise --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 4rem 3rem;
+            background: linear-gradient(to top, var(--base-dark) 0%, transparent 60%),
+                        url('https://images.unsplash.com/photo-1533222535026-754c501569dd?auto=format&fit=crop&q=80&w=2000') center/cover;
+            /* Placeholder Sunrise Image */
+        }
+        .sunrise-line {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 2px;
+            background: var(--sun-orange);
+            transform-origin: left;
+            animation: sunrise 2s ease-out forwards;
+        }
+        @keyframes sunrise {
+            0% { transform: scaleX(0); opacity: 0; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        .eyebrow {
+            color: var(--sun-orange);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .carousel-text {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            min-height: 150px;
+            position: relative;
+        }
+        .carousel-item {
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+        }
+        .carousel-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .cta-btn {
+            background: var(--sun-orange);
+            color: var(--base-dark);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        /* --- 2. Edition 01 in four lines --- */
+        #stats {
+            background: var(--sun-orange);
+            color: var(--base-dark);
+            padding: 3rem;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2.5rem; font-family: var(--font-serif); }
+        .stat-item p { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- 3. The Question --- */
+        #the-question {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 2rem;
+        }
+        .big-statement {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            text-align: center;
+            max-width: 1000px;
+            line-height: 1.3;
+        }
+        .reveal-word {
+            opacity: 0.2;
+            transition: opacity 0.5s ease;
+        }
+        .reveal-word.visible { opacity: 1; }
+        .emphasis { color: var(--sun-orange); font-style: italic; }
+
+        /* --- 4. Five Questions (Stacking Cards) --- */
+        #themes {
+            padding: 0;
+            background: var(--base-dark);
+        }
+        .stack-container {
+            position: relative;
+        }
+        .card {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: var(--base-dark);
+            transition: transform 0.3s;
+        }
+        /* Slightly tinting interiors for differentiation */
+        .card:nth-child(1) { background: #0f0f0f; }
+        .card:nth-child(2) { background: #141210; }
+        .card:nth-child(3) { background: #121415; }
+        
+        .card-content { flex: 1; padding-right: 4rem; }
+        .card-image { flex: 1; height: 60%; background: #222; border-radius: 8px; }
+        .area-tag { font-size: 0.8rem; color: var(--sun-orange); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; display: block; }
+        .card-question { font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .purpose { color: var(--text-dim); margin-bottom: 2rem; font-size: 1.1rem; }
+        .vikram-gets { border-left: 2px solid var(--sun-orange); padding-left: 1rem; font-size: 0.9rem; }
+
+        /* --- 5. The Journey: Sun Path --- */
+        #journey {
+            background: var(--base-light);
+            color: var(--base-dark);
+            padding: 8rem 4rem;
+            position: relative;
+        }
+        .journey-title { font-family: var(--font-serif); font-size: 3rem; text-align: center; margin-bottom: 4rem; }
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 400px;
+        }
+        .arc-line {
+            width: 100%;
+            height: 200px;
+            border-top: 2px dashed rgba(0,0,0,0.2);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            position: absolute;
+            top: 50px;
+        }
+        .sun-dot {
+            width: 24px; height: 24px;
+            background: var(--sun-orange);
+            border-radius: 50%;
+            position: absolute;
+            top: 38px;
+            left: 0;
+            transition: left 0.1s ease-out, top 0.1s ease-out;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+        .milestones {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            width: 100%;
+            top: 260px;
+        }
+        .milestone { text-align: center; width: 120px; }
+        .milestone h4 { font-weight: 600; margin-bottom: 0.5rem; }
+        .milestone p { font-size: 0.85rem; color: #555; }
+
+        /* --- 6. The Table: Seats --- */
+        #seats {
+            padding: 8rem 4rem;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--base-dark) 70%);
+        }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: var(--font-serif); font-size: 3rem; }
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .seat-card {
+            border: 1px dashed rgba(255,255,255,0.3);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .seat-card:hover { background: rgba(255,255,255,0.02); }
+        .seat-initials {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .seat-role { font-weight: 600; margin-bottom: 0.5rem; }
+        .seat-status { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; }
+
+        /* --- 7. Why InGenuityX: The Letter --- */
+        #why-us {
+            padding: 8rem 4rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .letter-mock {
+            flex: 1;
+            background: var(--base-light);
+            color: var(--base-dark);
+            padding: 3rem;
+            transform: rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .red-stamp {
+            position: absolute;
+            top: 2rem; right: 2rem;
+            color: var(--brand-red);
+            border: 2px solid var(--brand-red);
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transform: rotate(15deg);
+            opacity: 0.8;
+        }
+        .letter-content { font-family: var(--font-serif); font-size: 1.2rem; }
+        .why-content { flex: 1; }
+        .why-content h2 { font-family: var(--font-serif); font-size: 3rem; margin-bottom: 2rem; }
+        .claim { margin-bottom: 1.5rem; }
+        .claim h4 { font-weight: 600; margin-bottom: 0.2rem; }
+        .claim p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* --- 8. Legacy --- */
+        #legacy {
+            padding: 10rem 0;
+            text-align: center;
+            background: #050505;
+        }
+        .legacy-numbers {
+            font-family: var(--font-serif);
+            font-size: 8rem;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            align-items: center;
+        }
+        .num { opacity: 0.2; transition: opacity 1s; }
+        .num.active { 
+            opacity: 1; 
+            text-shadow: 0 0 30px rgba(255,255,255,0.2); 
+            color: var(--text-light);
+        }
+        .legacy-caption {
+            margin-top: 2rem;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* --- 9. Final CTA --- */
+        #cta {
+            padding: 10rem 4rem;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, var(--base-dark)),
+                        url('https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&q=80&w=2000') center/cover;
+            /* Placeholder Sunset Image */
+        }
+        .cta-box { max-width: 800px; margin: 0 auto; }
+        .cta-box h2 { font-family: var(--font-serif); font-size: 4rem; margin-bottom: 2rem; }
+        .contact-line { margin-top: 3rem; color: var(--text-dim); font-size: 0.9rem; }
+        
+        .btn-primary {
+            background: var(--brand-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            font-weight: 600;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+
+    <nav id="navbar">
+        <div class="logo">InGenuityX <span style="font-family: var(--font-sans); font-size:0.8rem; font-weight:400; color:var(--text-dim)">x Vikram Solar</span></div>
+        <div class="pill">Proposed Program</div>
+    </nav>
+
+    <!-- 1. Hero -->
+    <section id="hero" onmouseenter="pauseCarousel()" onmouseleave="startCarousel()">
+        <div class="sunrise-line"></div>
+        <div class="hero-content">
+            <span class="eyebrow">Edition 01</span>
+            <div class="carousel-text" id="carousel">
+                <div class="carousel-item active">Now let young India write the next chapter.</div>
+                <div class="carousel-item">A legacy of innovation begins right here.</div>
+                <div class="carousel-item">We have the scale. They have the spark.</div>
+            </div>
+            <button class="cta-btn">The first brief opens soon</button>
+        </div>
+    </section>
+
+    <!-- 2. Edition 01 Facts -->
+    <section id="stats">
+        <div class="stat-item">
+            <h3>5</h3>
+            <p>Questions</p>
+        </div>
+        <div class="stat-item">
+            <h3>6</h3>
+            <p>Weeks</p>
+        </div>
+        <div class="stat-item">
+            <h3>1</h3>
+            <p>Finale</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Scored Feedback</p>
+        </div>
+    </section>
+
+    <!-- 3. The Question -->
+    <section id="the-question">
+        <p class="big-statement" id="reveal-text">
+            Vikram Solar has built the infrastructure for a greener tomorrow, <span class="emphasis">now</span> we invite the sharpest minds to solve the challenges of the day after.
+        </p>
+    </section>
+
+    <!-- 4. Five Questions (Cards) -->
+    <section id="themes">
+        <div class="stack-container">
+            <div class="card">
+                <div class="card-content">
+                    <span class="area-tag">Proposed Area 01 / Grid Tech</span>
+                    <h2 class="card-question">How do we optimize decentralized solar storage for Tier-3 cities?</h2>
+                    <p class="purpose">Beyond panels, the future is storage. We need accessible solutions that don't rely on massive grid overhauls.</p>
+                    <div class="vikram-gets"><strong>Vikram gets:</strong> 50+ whitepapers on micro-storage viability.</div>
+                </div>
+                <div class="card-image" style="background: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <span class="area-tag">Proposed Area 02 / Material Science</span>
+                    <h2 class="card-question">What alternative materials can reduce panel weight by 20%?</h2>
+                    <p class="purpose">Lighter panels mean broader installation viability across aging urban infrastructure.</p>
+                    <div class="vikram-gets"><strong>Vikram gets:</strong> Material science proposals vetted by academia.</div>
+                </div>
+                <div class="card-image" style="background: url('https://images.unsplash.com/photo-1530836369250-ef71a3f5e48c?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <span class="area-tag">Proposed Area 03 / Data</span>
+                    <h2 class="card-question">Predictive maintenance using satellite weather telemetry.</h2>
+                    <p class="purpose">Shifting from reactive repairs to proactive grid defense.</p>
+                    <div class="vikram-gets"><strong>Vikram gets:</strong> Working algorithmic models for weather impact.</div>
+                </div>
+                <div class="card-image" style="background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800') center/cover;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. The Journey -->
+    <section id="journey" class="light-section">
+        <h2 class="journey-title">The Six-Week Sprint</h2>
+        <div class="timeline-container">
+            <div class="arc-line"></div>
+            <div class="sun-dot" id="sun"></div>
+            <div class="milestones">
+                <div class="milestone">
+                    <h4>Week 1</h4>
+                    <p>Brief drops. Registration opens.</p>
+                </div>
+                <div class="milestone">
+                    <h4>Week 3</h4>
+                    <p>First checkpoint. Initial filters.</p>
+                </div>
+                <div class="milestone">
+                    <h4>Week 5</h4>
+                    <p>Mentorship loop for top 50.</p>
+                </div>
+                <div class="milestone">
+                    <h4>Week 6</h4>
+                    <p>The Finale Pitch to Leadership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Seats -->
+    <section id="seats">
+        <div class="section-header">
+            <h2>Who We'd Present To</h2>
+            <p style="color: var(--text-dim); margin-top: 1rem;">The room where decisions are made. Seats open for confirmation.</p>
+        </div>
+        <div class="seats-grid">
+            <div class="seat-card">
+                <div class="seat-initials">GC</div>
+                <div class="seat-role">Jury Chair</div>
+                <div class="seat-status">Proposed: Gyanesh Chaudhary</div>
+            </div>
+            <div class="seat-card">
+                <div class="seat-initials">?</div>
+                <div class="seat-role">Technical Lead</div>
+                <div class="seat-status">To be announced</div>
+            </div>
+            <div class="seat-card">
+                <div class="seat-initials">?</div>
+                <div class="seat-role">Problem Owner</div>
+                <div class="seat-status">To be announced</div>
+            </div>
+            <div class="seat-card">
+                <div class="seat-initials">IX</div>
+                <div class="seat-role">Process Auditor</div>
+                <div class="seat-status">InGenuityX Rep</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Why InGenuityX -->
+    <section id="why-us">
+        <div class="letter-mock">
+            <div class="red-stamp">Scored</div>
+            <p class="letter-content">
+                Dear Team Alpha,<br><br>
+                Thank you for your submission on Decentralized Storage. While you didn't make the top 10, your logic scored highly in 'Scalability' (8/10), but fell short on 'Cost Analysis' (3/10). <br><br>
+                Keep building.
+            </p>
+            <p style="margin-top: 2rem; font-size: 0.8rem; text-transform: uppercase; color: #666;">Sample Format</p>
+        </div>
+        <div class="why-content">
+            <h2>Why us? We respect the effort.</h2>
+            <div class="claim">
+                <h4>No Black Holes</h4>
+                <p>Every single entry receives a scored rejection or acceptance letter. Unstop can't do this. We do.</p>
+            </div>
+            <div class="claim">
+                <h4>What Vikram Receives</h4>
+                <p>A scored shortlist, a raw insights report on youth trends, and an annual playbook for Edition 02.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Legacy -->
+    <section id="legacy">
+        <div class="legacy-numbers">
+            <div class="num active">01</div>
+            <div class="num">02</div>
+            <div class="num">03</div>
+        </div>
+        <p class="legacy-caption">The Founding Edition. Setting the stage for an annual legacy.</p>
+    </section>
+
+    <!-- 9. Final CTA -->
+    <section id="cta">
+        <div class="cta-box">
+            <h2>Which question should we solve together?</h2>
+            <button class="btn-primary">Approve Edition 01</button>
+            <button class="btn-secondary">Adjust Themes</button>
+            <p class="contact-line">Ready to launch when you are. [contact@ingenuityx.com]</p>
+        </div>
+    </section>
+
+    <script>
+        // --- Nav Scroll Logic ---
+        const nav = document.getElementById('navbar');
+        const lightSection = document.getElementById('journey');
+
+        window.addEventListener('scroll', () => {
+            // Dark bg on scroll
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Invert colors if over light section
+            const rect = lightSection.getBoundingClientRect();
+            if (rect.top <= 50 && rect.bottom >= 50) {
+                nav.classList.add('light-mode');
+            } else {
+                nav.classList.remove('light-mode');
+            }
+        });
+
+        // --- Hero Carousel Logic ---
+        const items = document.querySelectorAll('.carousel-item');
+        let currentIndex = 0;
+        let carouselInterval;
+        let isPaused = false;
+
+        function nextSlide() {
+            if (isPaused) return;
+            items[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % items.length;
+            items[currentIndex].classList.add('active');
+            
+            // Timing logic: first slide 8s, others 4s
+            clearInterval(carouselInterval);
+            let delay = (currentIndex === 0) ? 8000 : 4000;
+            carouselInterval = setInterval(nextSlide, delay);
+        }
+
+        function startCarousel() {
+            isPaused = false;
+            clearInterval(carouselInterval);
+            // Start with 8s for the first slide
+            let delay = (currentIndex === 0) ? 8000 : 4000;
+            carouselInterval = setInterval(nextSlide, delay);
+        }
+
+        function pauseCarousel() {
+            isPaused = true;
+        }
+
+        startCarousel();
+
+        // --- Text Reveal Logic (The Question) ---
+        const textContainer = document.getElementById('reveal-text');
+        const words = textContainer.innerText.split(' ');
+        textContainer.innerHTML = '';
+        
+        words.forEach(word => {
+            let span = document.createElement('span');
+            span.innerText = word + ' ';
+            span.classList.add('reveal-word');
+            if (word.toLowerCase().includes('now')) span.classList.add('emphasis');
+            textContainer.appendChild(span);
+        });
+
+        const revealSpans = document.querySelectorAll('.reveal-word');
+        
+        window.addEventListener('scroll', () => {
+            const rect = textContainer.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                let scrollPercent = (windowHeight - rect.top) / (windowHeight + rect.height);
+                let wordsToShow = Math.floor(scrollPercent * revealSpans.length * 1.5); // 1.5 speed multiplier
+                
+                revealSpans.forEach((span, index) => {
+                    if (index < wordsToShow) {
+                        span.classList.add('visible');
+                    } else {
+                        span.classList.remove('visible');
+                    }
+                });
+            }
+        });
+
+        // --- Sun Path Logic ---
+        const journeySection = document.getElementById('journey');
+        const sun = document.getElementById('sun');
+        
+        window.addEventListener('scroll', () => {
+            const rect = journeySection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                // Calculate how far we've scrolled through the section
+                let progress = (windowHeight - rect.top) / (windowHeight + rect.height * 0.5);
+                progress = Math.max(0, Math.min(1, progress)); // clamp 0 to 1
+                
+                // Map progress to an arc (a simple parabola for demo purposes)
+                // Width is ~1000px max, height curve is ~100px up
+                let containerWidth = document.querySelector('.timeline-container').offsetWidth;
+                let x = progress * containerWidth;
+                
+                // Parabola math: y = -a(x-h)^2 + k. 
+                // Apex is at center (0.5 progress)
+                let normalizedX = (progress - 0.5) * 2; // -1 to 1
+                let y = (1 - (normalizedX * normalizedX)) * -100; // Peak at -100px up
+                
+                sun.style.left = `calc(${progress * 100}% - 12px)`;
+                sun.style.transform = `translateY(${y}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
