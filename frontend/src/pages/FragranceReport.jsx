@@ -119,12 +119,13 @@ function ReportContent() {
     if (typeof node === 'string') return node.split(/(\s+)/).map((word, i) => /^\s+$/.test(word) ? word : <span className="word-mask" key={`${key}-${i}`}><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ type: 'spring', ...spring, delay: wordIndex++ * .055 }}>{word}</motion.span></span>);
     return createElement(node.tag, { ...node.props, key }, node.children.map((child, i) => masked(child, `${key}-${i}`)));
   }
-  function render(node, key, parent = '') {
+  function render(node, key, parent = '', preserveChartColors = false) {
     if (typeof node === 'string') return node;
     const p = { ...node.props }, cls = p.className || '';
     if (has(node, 'contact-logo')) return <img key={key} className="contact-logo" src="/images/Minnerva_Logo.png" alt="Minnerva Innov" width="2284" height="991" />;
-    for (const color of ['fill', 'stroke', 'stopColor']) if (p[color]) p[color] = illustrationColor(p[color]);
-    let children = node.children.map((child, i) => render(child, `${key}-${i}`, cls));
+    const isProfileChart = preserveChartColors || has(node, 'profile-chart');
+    if (!isProfileChart) for (const color of ['fill', 'stroke', 'stopColor']) if (p[color]) p[color] = illustrationColor(p[color]);
+    let children = node.children.map((child, i) => render(child, `${key}-${i}`, cls, isProfileChart));
     if (has(node, 'brand')) {
       p['aria-label'] = 'Minnerva Innov, back to top';
       children = <img src="/images/Minnerva_Logo.png" alt="Minnerva Innov — Creating new possibilities" width="2284" height="991" />;

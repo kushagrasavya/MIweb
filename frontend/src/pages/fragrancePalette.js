@@ -54,4 +54,7 @@ export default `
 .fragrance-report #technologies .mech .pill{border-color:var(--card-accent)}
 .fragrance-report #technologies .mech:after{background:radial-gradient(260px circle at var(--glow-x,50%) var(--glow-y,50%),var(--card-accent),transparent 75%)}
 .fragrance-report #technologies .mech .fragrance-character svg [fill="#e2ab2d"],.fragrance-report #rd .fragrance-character svg [fill="#e2ab2d"]{fill:var(--card-accent,#93e8ee)}
+.fragrance-report .profile-chart .profile-bands .is-active{fill:#e5edfb}
+.fragrance-report .profile-chart .profile-series text{stroke:#f7f9fd}
+.fragrance-report #rd .takeaway-grid .card h3,.fragrance-report #technologies .grid .card.mech h3{color:#fff}
 `;
