@@ -185,6 +185,15 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "home-care-2030",
+    category: "FMCG",
+    topics: ["home-care"],
+    cardTitle: "What if the best innovations remove a step from cleaning?",
+    subtitle: "Home Care in 2030",
+    bannerImg: "/images/home-care-2030/hero.svg",
+    strip: "#ead26b",
+  },
+  {
     slug: "fmcg-patent-landscape",
     category: "FMCG",
     topics: ["oral-care", "skin-body-care", "hair-care", "home-care", "odor-control", "deodorant"],

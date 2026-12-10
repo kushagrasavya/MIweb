@@ -30,4 +30,5 @@ export default `
 .fragrance-report .contact-actions .contact-email :is(span,strong){color:#f9f9f9}
 .fragrance-report .contact-actions a{transition:filter .2s,transform .2s;text-decoration:none}
 .fragrance-report .contact-actions a:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.fragrance-report #suppliers .signal .sensora-claim{color:#14274c;background:#f8efe0;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
 `;

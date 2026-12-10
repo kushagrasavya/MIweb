@@ -1,12 +1,11 @@
 import React, { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { animate, LayoutGroup, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { LayoutGroup, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import content from './fragranceReportContent';
 import sourceStyles from './fragranceReportStyles';
 import motionStyles from './fragranceMotionStyles';
 import paletteStyles from './fragrancePalette';
 import './FragranceReport.css';
-import { ActivationVisual, LandscapeGraph, LaundryScene } from './FragranceVisuals';
 import FragranceCharacter from './FragranceCharacters';
 
 const spring = { stiffness: 120, damping: 20 };
@@ -19,7 +18,7 @@ const illustrationColor = value => {
   return brightness > 220 ? '#f8efe0' : brightness > 160 ? '#e2ab2d' : brightness > 95 ? '#e2ab2d' : brightness > 55 ? '#003ca6' : '#14274c';
 };
 
-function TiltCard({ children, ...props }) {
+export function TiltCard({ children, ...props }) {
   const reduced = useReducedMotion();
   const rx = useSpring(0, spring), ry = useSpring(0, spring);
   const gx = useMotionValue('50%'), gy = useMotionValue('50%');
@@ -31,7 +30,7 @@ function TiltCard({ children, ...props }) {
   }} onPointerLeave={() => { rx.set(0); ry.set(0); }}>{children}</motion.article>;
 }
 
-function MagneticCTA({ children, ...props }) {
+export function MagneticCTA({ children, ...props }) {
   const reduced = useReducedMotion();
   const x = useSpring(0, spring), y = useSpring(0, spring);
   return <motion.a {...props} style={{ x, y }} onPointerMove={event => {
@@ -42,14 +41,14 @@ function MagneticCTA({ children, ...props }) {
   }} onPointerLeave={() => { x.set(0); y.set(0); }} onBlur={() => { x.set(0); y.set(0); }}>{children}</motion.a>;
 }
 
-function Parallax({ children, ...props }) {
+export function Parallax({ children, ...props }) {
   const ref = useRef(null), reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [16, -16]);
   return <motion.div {...props} ref={ref} style={{ y: reduced ? 0 : y }}>{children}</motion.div>;
 }
 
-function StackCard({ children, index }) {
+export function StackCard({ children, index }) {
   const ref = useRef(null), reduced = useReducedMotion();
   const [desktop, setDesktop] = useState(false);
   useEffect(() => { const query = matchMedia('(min-width: 900px) and (min-height: 700px)'); const update = () => setDesktop(query.matches); update(); query.addEventListener('change', update); return () => query.removeEventListener('change', update); }, []);
@@ -58,18 +57,7 @@ function StackCard({ children, index }) {
   return <div ref={ref} className="stack-stage" style={{ '--stack-index': index }}><motion.div style={{ scale: reduced || !desktop ? 1 : scale, transformOrigin: 'top center' }}>{children}</motion.div></div>;
 }
 
-function Counter() {
-  const ref = useRef(null), visible = useInView(ref, { once: true }), reduced = useReducedMotion();
-  const [value, setValue] = useState(20);
-  useEffect(() => {
-    if (!visible || reduced) { setValue(20); return; }
-    const control = animate(0, 20, { duration: 1.2, ease: 'easeOut', onUpdate: n => setValue(Math.round(n)) });
-    return () => control.stop();
-  }, [visible, reduced]);
-  return <strong ref={ref} aria-label="20 days"><span aria-hidden="true">{value} days</span></strong>;
-}
-
-function Marquee({ items }) {
+export function Marquee({ items, rows = 2 }) {
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const hover = useRef(false), speed = useRef(0), position = useRef(0);
@@ -83,7 +71,7 @@ function Marquee({ items }) {
   });
   return <div className="supplier-marquee" onMouseEnter={() => { hover.current = true; }} onMouseLeave={() => { hover.current = false; }} onFocusCapture={() => { hover.current = true; }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) hover.current = false; }}>
     <button className="marquee-control" type="button" aria-label={paused ? 'Resume supplier ticker' : 'Pause supplier ticker'} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▶' : 'Ⅱ'}</button>
-    {[false, true].map((backwards, row) => <div className="marquee-window" key={row} aria-hidden={backwards || undefined} inert={backwards ? '' : undefined}>
+    {(rows === 1 ? [false] : [false, true]).map((backwards, row) => <div className="marquee-window" key={row} aria-hidden={backwards || undefined} inert={backwards ? '' : undefined}>
       <motion.div className="marquee-track" style={{ x: backwards ? reverse : x }}>
         <div className="marquee-group suppliers">{items}</div>
         <div className="marquee-group suppliers marquee-copy" aria-hidden="true" inert="">{items}</div>
@@ -186,18 +174,10 @@ function ReportContent() {
         if (typeof child !== 'string' && (child.tag === 'p' || has(child, 'mini'))) description.push(children[i]);
         else primary.push(children[i]);
       });
-      return <TiltCard key={key} {...p}><div className="card-companion"><FragranceCharacter kind={['capsule','sun','scientist','bottle'][index % 4]} variant={index} reaction={`card-${index}`} /></div>{primary}<ActivationVisual index={index} /><details className="mechanism-details"><summary>How it works &amp; sources</summary>{description}</details></TiltCard>;
+      return <TiltCard key={key} {...p}><div className="card-companion"><FragranceCharacter kind={['capsule','sun','scientist','bottle'][index % 4]} variant={index} reaction={`card-${index}`} /></div>{primary}<details className="mechanism-details"><summary>How it works &amp; sources</summary>{description}</details></TiltCard>;
     }
-    if (has(node, 'filters')) children.push(<LandscapeGraph key="graph" counts={[
-      { id: 'physical', label: 'Physical release', count: countTechnologies(content, 'physical') },
-      { id: 'chemical', label: 'Chemical release', count: countTechnologies(content, 'chemical') },
-      { id: 'carrier', label: 'Sustained release', count: countTechnologies(content, 'carrier') }
-    ]} active={filter} onSelect={setFilter} />);
-    if (has(node, 'journey')) return <React.Fragment key={key}><LaundryScene stage={stage} />{createElement(node.tag, { ...p }, children)}</React.Fragment>;
-    if (has(node, 'decision-summary')) children.unshift(<ActivationVisual key="route-diagram" index={decision === 'touch' ? 0 : decision === 'light' ? 1 : 6} large />);
     if (node.tag === 'path' && parent.includes('profile-series') && p.fill === 'none') return <motion.path key={key} {...p} initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: 'easeInOut' }} />;
-    if (has(node, 'suppliers')) return <Marquee key={key} items={children.filter(child => typeof child !== 'string')} />;
-    if (parent.includes('signal-stat') && node.tag === 'strong' && textOf(node) === '20 days') return <Counter key={key} />;
+    if (has(node, 'suppliers')) return <Marquee key={key} rows={1} items={children.filter(child => typeof child !== 'string')} />;
     if (has(node, 'takeaway-grid')) children = node.children.filter(child => typeof child !== 'string').map((child, i) => <StackCard key={i} index={i}>{render(child, `${key}-stack-${i}`)}</StackCard>);
     if (['img','br','hr','input','wbr'].includes(node.tag)) return createElement(node.tag, { ...p, key });
     return createElement(node.tag, { ...p, key }, children);
