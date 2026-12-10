@@ -31,4 +31,27 @@ export default `
 .fragrance-report .contact-actions a{transition:filter .2s,transform .2s;text-decoration:none}
 .fragrance-report .contact-actions a:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .fragrance-report #suppliers .signal .sensora-claim{color:#14274c;background:#f8efe0;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
+.fragrance-report #suppliers .supplier-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-color:#003ca6 #e5dfd5}
+.fragrance-report #suppliers .supplier-strip>article{flex:1 0 245px;min-width:0;scroll-snap-align:start}
+.fragrance-report #outlook .insight-flow>span:not(.flow-arrow){background:#283c59;color:#f9f9f9}
+.fragrance-report #outlook .insight-flow .flow-arrow{color:#9edcff;background:transparent}
+.fragrance-report #outlook .insight-pairs :is(dt,dd){color:#dce8f7}
+.fragrance-report #outlook .outlook-takeaway>strong{color:#cdb7ff}
+.fragrance-report #outlook .outlook-takeaway p{color:#dce8f7}
+.fragrance-report #rd .takeaway-grid h3{color:#93e8ee}
+.fragrance-report #rd .takeaway-grid .card{border-top-color:#93e8ee}
+.fragrance-report #technologies .mech:nth-child(9n+1){--card-accent:#72e5da}
+.fragrance-report #technologies .mech:nth-child(9n+2){--card-accent:#a9c9ff}
+.fragrance-report #technologies .mech:nth-child(9n+3){--card-accent:#ffae91}
+.fragrance-report #technologies .mech:nth-child(9n+4){--card-accent:#7bdbff}
+.fragrance-report #technologies .mech:nth-child(9n+5){--card-accent:#c7afff}
+.fragrance-report #technologies .mech:nth-child(9n+6){--card-accent:#ffaad5}
+.fragrance-report #technologies .mech:nth-child(9n+7){--card-accent:#a8e6ae}
+.fragrance-report #technologies .mech:nth-child(9n+8){--card-accent:#ffb5b7}
+.fragrance-report #technologies .mech:nth-child(9n+9){--card-accent:#b4dafa}
+.fragrance-report #technologies .mech{border-top:3px solid var(--card-accent)}
+.fragrance-report #technologies .mech :is(h3,summary,.icon,.pill[data-kind]){color:var(--card-accent)}
+.fragrance-report #technologies .mech .pill{border-color:var(--card-accent)}
+.fragrance-report #technologies .mech:after{background:radial-gradient(260px circle at var(--glow-x,50%) var(--glow-y,50%),var(--card-accent),transparent 75%)}
+.fragrance-report #technologies .mech .fragrance-character svg [fill="#e2ab2d"],.fragrance-report #rd .fragrance-character svg [fill="#e2ab2d"]{fill:var(--card-accent,#93e8ee)}
 `;

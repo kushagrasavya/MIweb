@@ -177,7 +177,7 @@ function ReportContent() {
       return <TiltCard key={key} {...p}><div className="card-companion"><FragranceCharacter kind={['capsule','sun','scientist','bottle'][index % 4]} variant={index} reaction={`card-${index}`} /></div>{primary}<details className="mechanism-details"><summary>How it works &amp; sources</summary>{description}</details></TiltCard>;
     }
     if (node.tag === 'path' && parent.includes('profile-series') && p.fill === 'none') return <motion.path key={key} {...p} initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: 'easeInOut' }} />;
-    if (has(node, 'suppliers')) return <Marquee key={key} rows={1} items={children.filter(child => typeof child !== 'string')} />;
+    if (has(node, 'suppliers')) return <div key={key} className="suppliers supplier-strip" role="region" aria-label="Supplier platforms" tabIndex={0}>{children}</div>;
     if (has(node, 'takeaway-grid')) children = node.children.filter(child => typeof child !== 'string').map((child, i) => <StackCard key={i} index={i}>{render(child, `${key}-stack-${i}`)}</StackCard>);
     if (['img','br','hr','input','wbr'].includes(node.tag)) return createElement(node.tag, { ...p, key });
     return createElement(node.tag, { ...p, key }, children);
