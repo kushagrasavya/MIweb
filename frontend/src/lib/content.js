@@ -185,6 +185,15 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "hadagumi-gummy-cleanser",
+    category: "FMCG",
+    topics: ["skin-body-care"],
+    cardTitle: "Can a gummy replace your face wash?",
+    subtitle: "Shiseido Hadagumi",
+    bannerImg: "/images/hadagumi/asset-3.webp",
+    strip: "#d8fc9e",
+  },
+  {
     slug: "fmcg-patent-landscape",
     category: "FMCG",
     topics: ["oral-care", "skin-body-care", "hair-care", "home-care", "odor-control", "deodorant"],

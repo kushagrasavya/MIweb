@@ -11,6 +11,7 @@ import NoiseOverlay from "@/components/NoiseOverlay";
 import ScalpCareReport from "@/pages/ScalpCareReport";
 import FragranceReport from "@/pages/FragranceReport";
 import HomeCare2030Report from "@/pages/HomeCare2030Report";
+import HadagumiReport from "@/pages/HadagumiReport";
 import DeodorantReport from "@/pages/DeodorantReport";
 import AntibodiesReport from "@/pages/AntibodiesReport";
 import LabNotes from "@/components/sections/LabNotes";
@@ -23,7 +24,7 @@ import ContactPage from "@/pages/ContactPage";
 import "@/App.css";
 
 function AppContent() {
-  const isReport = ["/lab-notes/home-care-2030", "/lab-notes/fragrance-activation-technologies", "/lab-notes/emerging-scalp-care-technologies", "/lab-notes/deodorant-signals", "/lab-notes/next-generation-antibodies-part-1", "/lab-notes/fmcg-patent-landscape", "/case/fmcg-patent-landscape"].includes(useLocation().pathname);
+  const isReport = ["/lab-notes/hadagumi-gummy-cleanser", "/lab-notes/home-care-2030", "/lab-notes/fragrance-activation-technologies", "/lab-notes/emerging-scalp-care-technologies", "/lab-notes/deodorant-signals", "/lab-notes/next-generation-antibodies-part-1", "/lab-notes/fmcg-patent-landscape", "/case/fmcg-patent-landscape"].includes(useLocation().pathname);
   return (
     <div className="App">
 
@@ -34,6 +35,7 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/lab-notes" element={<LabNotes />} />
             <Route path="/lab-notes/home-care-2030" element={<HomeCare2030Report />} />
+            <Route path="/lab-notes/hadagumi-gummy-cleanser" element={<HadagumiReport />} />
             <Route path="/lab-notes/fragrance-activation-technologies" element={<FragranceReport />} />
             <Route path="/lab-notes/deodorant-signals" element={<DeodorantReport />} />
             <Route path="/lab-notes/emerging-scalp-care-technologies" element={<ScalpCareReport />} />

@@ -1,0 +1,2 @@
+.hadagumi-report-host{display:block;cursor:auto}
+html:has(.hadagumi-report-host),body:has(.hadagumi-report-host){overflow-x:clip;background:#102421}
