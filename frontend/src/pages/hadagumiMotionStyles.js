@@ -1,4 +1,5 @@
 export default `
+.hadagumi-report .strip>div.aging-summary{display:flex;flex-direction:column;justify-content:center}
 .brand-strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
 .brand-strip article{flex:1 0 180px;min-width:0;height:90px;padding:20px;background:#fff;border-radius:12px;display:grid;place-items:center;scroll-snap-align:start}
 .brand-strip img{width:100%;height:50px;object-fit:contain}
@@ -46,4 +47,26 @@ export default `
 .present .stack-stage{position:static}.present .stack-stage .test{min-height:0}.present .brand-motion{display:none}
 @media(max-width:760px){.benchmark-grid{grid-template-columns:1fr}.benchmark:nth-child(n){margin-top:0}.marquee-group article{width:150px}.cursor-glow{display:none}.benchmark{display:block}.hero-media{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.ambient-mesh,.cursor-glow{display:none}.word-mask>span{transform:none!important}.marquee-copy,.marquee-window:nth-of-type(2){display:none}.marquee-track{transform:none!important}.marquee-window{overflow-x:auto}.stack-stage{position:static}.button:after{display:none}}
+.hadagumi-report .video-label{font-size:clamp(.95rem,1.1vw,1.15rem);padding:14px 18px;line-height:1.5}
+.hadagumi-report .mini-video span{font-size:clamp(1.05rem,1.25vw,1.3rem);padding:16px 18px;line-height:1.35}
+.hadagumi-report .steps{gap:14px;margin-top:20px}
+.hadagumi-report .steps li{font-size:clamp(1.05rem,1.25vw,1.3rem);line-height:1.35;min-height:84px;padding:18px;grid-template-columns:38px 1fr;gap:14px;border:1px solid #42625880;border-radius:16px}
+.hadagumi-report .steps svg{width:36px;height:36px}
+.hadagumi-report .strip{background:transparent;border:0;gap:20px;overflow:visible}
+.hadagumi-report .strip>div{border:1px solid #426258;border-radius:22px;padding:clamp(22px,2.3vw,36px);background:linear-gradient(145deg,#203d34,#152e29)}
+.hadagumi-report .strip>div>strong{font-size:clamp(2rem,3vw,3.3rem);margin-top:22px;letter-spacing:-.045em}
+.hadagumi-report .strip>div>p{font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.55;margin-top:12px}
+.aging-visual,.patent-bars,.survey-visual{height:190px}
+.aging-visual{gap:18px;padding:14px 0}
+.aging-cells{grid-template-columns:repeat(10,1fr);gap:10px;max-width:340px;width:100%;margin:auto}
+.aging-cells span{width:100%;max-width:19px;justify-self:center;border-radius:50%;background:#efb9ca;box-shadow:none}
+.aging-axis{display:flex;justify-content:space-between;border-top:1px solid #efb9ca40;padding-top:10px;color:#d6b7c0;font:500 .8rem 'DM Mono',monospace}
+.patent-bars{gap:14px}
+.patent-bar-row{grid-template-columns:100px 1fr 24px;gap:14px}
+.patent-bar-row>span{font-size:.82rem;color:#e2eee8}
+.patent-bar-row>div{background:#ffffff08;border-radius:8px;height:13px;gap:0;overflow:hidden}
+.patent-bar-row i{height:13px;border-radius:0;width:50%;background:#96d7d9}
+.hadagumi-report .strip .patent-bar-row strong{font:700 1rem 'Urbanist',sans-serif;color:#b7e9e7;text-align:right}
+@media(max-width:900px){.hadagumi-report .strip>div{display:block}.aging-cells{max-width:360px}.aging-visual,.patent-bars,.survey-visual{height:180px}.survey-visual .gummy-character{display:block}}
+@media(max-width:650px){.hadagumi-report .steps{grid-template-columns:1fr 1fr;gap:10px}.hadagumi-report .steps li{grid-template-columns:1fr;gap:10px;font-size:1.05rem;padding:16px}.hadagumi-report .strip>div{padding:24px}.patent-bar-row{grid-template-columns:95px 1fr 20px;gap:10px}.patent-bar-row>span{font-size:.78rem}.hadagumi-report .strip>div>strong{font-size:2.4rem}.aging-cells{gap:8px}}
 `;

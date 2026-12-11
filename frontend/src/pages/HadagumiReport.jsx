@@ -6,7 +6,7 @@ import content from './hadagumiContent';
 import sourceStyles from './hadagumiStyles';
 import motionStyles from './hadagumiMotionStyles';
 import './HadagumiReport.css';
-import { GummyCharacter, SurveyVisual, AgingVisual, PatentVisual, SafetyVisual } from './HadagumiVisuals';
+import { GummyCharacter, SurveyVisual, PatentVisual, SafetyVisual } from './HadagumiVisuals';
 
 const has = (n, c) => typeof n !== 'string' && (n.props.className || '').split(' ').includes(c);
 const textOf = n => typeof n === 'string' ? n : n.children.map(textOf).join('');
@@ -81,7 +81,7 @@ function ReportBody() {
     if (has(n, 'hero')) return <div key={key} {...p}><motion.div className="ambient-mesh" aria-hidden="true" style={{ x: reduced ? 0 : mx, y: reduced ? 0 : my }}><div /></motion.div>{children}</div>;
     if (parent === 'strip' && n.tag === 'div') {
       const metric = textOf(n);
-      return <div key={key} {...p}>{metric.includes('49%') ? <SurveyVisual /> : metric.includes('40 days') ? <AgingVisual /> : <PatentVisual />}{children}</div>;
+      return <div key={key} {...p} className={metric.includes('40 days') ? 'aging-summary' : p.className}>{metric.includes('49%') ? <SurveyVisual /> : metric.includes('40 days') ? null : <PatentVisual />}{children}</div>;
     }
     if (has(n, 'benchmark')) {
       const pose = textOf(n).includes('Konnyaku') ? 0 : textOf(n).includes('Boscia') ? 1 : 2;

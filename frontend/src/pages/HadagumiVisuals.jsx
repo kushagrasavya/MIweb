@@ -37,7 +37,7 @@ export function SurveyVisual() {
 }
 export function AgingVisual() {
   const reduced = useReducedMotion();
-  return <div className="aging-visual" role="img" aria-label="40 days: Shiseido Honeycake’s reported aging process."><div className="aging-cells">{Array.from({length:40},(_,i)=><motion.span key={i} initial={reduced ? false : {opacity:.15,scale:.5}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{delay:i*.022,duration:.3}} />)}</div><span>40 days</span></div>;
+  return <div className="aging-visual" role="img" aria-label="40 days: Shiseido Honeycake’s reported aging process. Each dot represents one day."><div className="aging-cells">{Array.from({length:40},(_,i)=><motion.span key={i} initial={reduced ? false : {opacity:.15,scale:.5}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{delay:i*.022,duration:.3}} />)}</div><div className="aging-axis"><span>Day 1</span><span>Day 40</span></div></div>;
 }
 export function PatentVisual() {
   const reduced = useReducedMotion();
