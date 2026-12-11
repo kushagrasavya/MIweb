@@ -1,12 +1,12 @@
 import React, { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { animate, LayoutGroup, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { TiltCard, MagneticCTA, Parallax, StackCard } from './FragranceReport';
+import { TiltCard, MagneticCTA, Parallax } from './FragranceReport';
 import content from './hadagumiContent';
 import sourceStyles from './hadagumiStyles';
 import motionStyles from './hadagumiMotionStyles';
 import './HadagumiReport.css';
-import { GummyCharacter, SurveyVisual, PatentVisual, SafetyVisual } from './HadagumiVisuals';
+import { GummyCharacter } from './HadagumiVisuals';
 
 const has = (n, c) => typeof n !== 'string' && (n.props.className || '').split(' ').includes(c);
 const textOf = n => typeof n === 'string' ? n : n.children.map(textOf).join('');
@@ -42,6 +42,23 @@ function ReportBody() {
     window.scrollTo(0, 0);
     return () => { document.title = previous; fonts.remove(); };
   }, []);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bar = root.current.querySelector('.top');
+      const boundary = bar.getBoundingClientRect().bottom + 32;
+      const active = present ? sections[slide].props.id : sections.reduce((id, section) => root.current.querySelector(`#${section.props.id}`).getBoundingClientRect().top <= boundary ? section.props.id : id, sections[0].props.id);
+      bar.querySelectorAll('a[href^="#"]').forEach(link => {
+        if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      bar.style.setProperty('--reading-progress', present ? (slide + 1) / sections.length : window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update(); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
+  }, [present, slide]);
   useEffect(() => {
     if (!present) return;
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -80,20 +97,17 @@ function ReportBody() {
     if (has(n, 'hero-media')) return <Parallax key={key} {...p}>{children}</Parallax>;
     if (has(n, 'hero')) return <div key={key} {...p}><motion.div className="ambient-mesh" aria-hidden="true" style={{ x: reduced ? 0 : mx, y: reduced ? 0 : my }}><div /></motion.div>{children}</div>;
     if (parent === 'strip' && n.tag === 'div') {
-      const metric = textOf(n);
-      return <div key={key} {...p} className={metric.includes('40 days') ? 'aging-summary' : p.className}>{metric.includes('49%') ? <SurveyVisual /> : metric.includes('40 days') ? null : <PatentVisual />}{children}</div>;
+      return <div key={key} {...p} className="stat-summary">{children}</div>;
     }
     if (has(n, 'benchmark')) {
       const pose = textOf(n).includes('Konnyaku') ? 0 : textOf(n).includes('Boscia') ? 1 : 2;
       return <TiltCard key={key} {...p}><div className="card-companion"><GummyCharacter pose={pose}/></div>{children}</TiltCard>;
     }
     if (has(n, 'test') && !has(n, 'benchmark')) {
-      const pose = textOf(n).includes('shorter') ? 3 : textOf(n).includes('specific') ? 4 : 5;
-      return <article key={key} {...p}><GummyCharacter pose={pose}/><div className="takeaway-copy">{children}</div></article>;
+      return <article key={key} {...p}>{children}</article>;
     }
-    if (has(n, 'precedent')) return <div key={key} {...p}><SafetyVisual/>{children}</div>;
     if (has(n, 'benchmark-grid')) return <React.Fragment key={key}>{createElement(n.tag, p, children)}<div className="brand-motion brand-strip" role="region" aria-label="Brands referenced in this report" tabIndex={0}>{logos.map((logo, i) => <article key={i}>{createElement('img', { ...logo.props })}</article>)}</div></React.Fragment>;
-    if (has(n, 'tests')) return <div key={key} {...p}>{n.children.filter(child => typeof child !== 'string').map((child, i) => <StackCard key={i} index={i}>{render(child, `${key}-stack-${i}`)}</StackCard>)}</div>;
+    if (has(n, 'tests')) return <div key={key} {...p}>{children}</div>;
     if (n.tag === 'input' && p.name === 'contact-mode') { delete p.defaultChecked; p.checked = contact === p.id; p.onChange = () => setContact(p.id); }
     if (n.tag === 'label' && parent === 'contact-options') return <label key={key} {...p}>{contact === p.htmlFor && <motion.span className="contact-pill" layoutId="contact-pill" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }} />}<span className="contact-label">{children}</span></label>;
     if (has(n, 'section-title')) return <motion.div key={key} {...p} initial={reduced || present ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .5 }}>{children}</motion.div>;
@@ -105,7 +119,7 @@ function ReportBody() {
     const target = root.current.querySelector(link.hash); if (!target) return;
     e.preventDefault();
     if (present) { const i = sections.findIndex(s => s.props.id === target.id); if (i >= 0) setSlide(i); }
-    else { history.replaceState(null, '', link.hash); window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 75, behavior: reduced ? 'instant' : 'smooth' }); }
+    else { history.replaceState(null, '', link.hash); window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - root.current.querySelector('.top').getBoundingClientRect().height - 12, behavior: reduced ? 'instant' : 'smooth' }); }
   }}><style>{sourceStyles + motionStyles}</style><motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} /><motion.div className="cursor-glow" aria-hidden="true" style={{ x: gx, y: gy }} />{content.map((n, i) => render(n, `source-${i}`))}</div></LayoutGroup>;
 }
 
