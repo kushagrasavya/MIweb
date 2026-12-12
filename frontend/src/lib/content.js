@@ -185,6 +185,15 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "arginine-in-toothpaste",
+    category: "FMCG",
+    topics: ["oral-care"],
+    cardTitle: "Arginine in toothpaste",
+    subtitle: "Oral care · What the science says",
+    bannerImg: "/images/arginine/asset-2.webp",
+    strip: "#b9cbb7",
+  },
+  {
     slug: "hadagumi-gummy-cleanser",
     category: "FMCG",
     topics: ["skin-body-care"],
@@ -214,7 +223,7 @@ export const LAB_NOTES = [
   {
     slug: "deodorant-signals",
     category: "FMCG",
-    topics: ["deodorant"],
+    topics: ["odor-control", "deodorant"],
     cardTitle: "Did you know? Three brands are tackling sweat at three different moments in the day.",
     subtitle: "Deodorant Signals · Dove, Bioré & Sanex",
     bannerImg: "/images/deodorant/hero.svg",

@@ -35,7 +35,10 @@ export default function LabNotes({ category }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get("topic") || "all";
   const active = filters.some(([id]) => id === requested) ? requested : "all";
-  const notes = LAB_NOTES.filter(note => (note.categories || [note.category]).includes(category) && (category !== "FMCG" || active === "all" || note.topics?.includes(active)));
+  const topicOrder = filters.slice(1).map(([id]) => id);
+  const rank = note => note.topics?.length === topicOrder.length ? topicOrder.length : Math.min(...(note.topics || []).map(topic => topicOrder.indexOf(topic)).filter(index => index >= 0), topicOrder.length);
+  const notes = LAB_NOTES.filter(note => (note.categories || [note.category]).includes(category) && (category !== "FMCG" || active === "all" || note.topics?.includes(active)))
+    .sort((a, b) => category !== "FMCG" ? 0 : (active === "all" ? rank(a) - rank(b) : (a.topics?.length || 0) - (b.topics?.length || 0)) || a.cardTitle.localeCompare(b.cardTitle));
 
   useEffect(() => {
     setFiltersOpen(false);
