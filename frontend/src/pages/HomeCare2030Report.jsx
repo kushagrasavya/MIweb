@@ -1,7 +1,7 @@
 import React, { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { animate, LayoutGroup, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { TiltCard, MagneticCTA, Parallax, StackCard, Marquee } from './FragranceReport';
+import { TiltCard, MagneticCTA, Parallax, StackCard } from './FragranceReport';
 import content from './homeCare2030Content';
 import sourceStyles from './homeCare2030Styles';
 import motionStyles from './homeCare2030MotionStyles';
@@ -13,7 +13,7 @@ function findAll(nodes, predicate) { return nodes.flatMap(n => typeof n === 'str
 const cards = findAll(content, n => has(n, 'card'));
 const evidence = findAll(content, n => has(n, 'evidence-card'));
 const logos = [...new Map(findAll(content, n => has(n, 'brands')).flatMap(n => findAll(n.children, x => x.tag === 'img')).map(n => [n.props.alt, n])).values()];
-const title = 'What if the best innovations remove a step from cleaning? | Minnerva Innov';
+const title = 'Home Care in 2030 | What if the best innovations remove a step from cleaning?';
 
 function CountPhrase({ text }) {
   const ref = useRef(null), reduced = useReducedMotion(), visible = useInView(ref, { once: true });
@@ -56,7 +56,6 @@ function ReportBody() {
       return node;
     }
     const p = { ...node.props }, cls = p.className || '';
-    if (parent === 'mast' && has(node, 'label')) return null;
     const children = node.children.map((n, i) => render(n, `${key}-${i}`, cls));
     if (node.tag === 'h1') return <h1 key={key} aria-label={textOf(node)}><span aria-hidden="true">{node.children.map((n, i) => masked(n, `headline-${i}`))}</span></h1>;
     if (has(node, 'hero')) return <header key={key} {...p}>
@@ -78,7 +77,7 @@ function ReportBody() {
     </div>;
     if (has(node, 'core-points')) return <div key={key} {...p}>{node.children.filter(n => typeof n !== 'string').map((n, i) => <StackCard key={i} index={i}>{render(n, `${key}-stack-${i}`)}</StackCard>)}</div>;
     if (has(node, 'mast')) return <React.Fragment key={key}>{createElement(node.tag, p, children)}</React.Fragment>;
-    if (has(node, 'evidence')) return createElement(node.tag, { ...p, key }, <><div className="brand-motion" aria-label="Brands referenced in this report"><Marquee items={logos.map((logo, i) => <article key={i}>{createElement('img', { ...logo.props, key: i })}</article>)} /></div>{children}</>);
+    if (has(node, 'evidence')) return createElement(node.tag, { ...p, key }, <><div className="brand-motion brand-strip" role="region" aria-label="Brands referenced in this report" tabIndex={0}>{logos.map((logo, i) => <article key={i}>{createElement('img', { ...logo.props, key: i })}</article>)}</div>{children}</>);
     if (['img', 'br', 'hr'].includes(node.tag)) return createElement(node.tag, { ...p, key });
     return createElement(node.tag, { ...p, key }, children);
   }

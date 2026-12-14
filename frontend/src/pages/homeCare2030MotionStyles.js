@@ -1,4 +1,14 @@
 export default `
+.home-care-report .packshots{background:transparent}
+.home-care-report .packshots figcaption{color:var(--muted)}
+.brand-strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.brand-strip article{flex:1 0 190px;min-width:0;height:100px;padding:20px;background:#faf9f0;border-radius:16px;display:grid;place-items:center;scroll-snap-align:start}
+.brand-strip img{width:auto;max-width:100%;height:auto;max-height:56px;object-fit:contain}
+.brand-strip:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.home-care-report .wrap{width:calc(100% - clamp(28px,5vw,96px));max-width:none}
+.home-care-report .hero{min-height:calc(100svh - 82px)}
+.home-care-report .hero h1{max-width:22ch}
+@media(max-width:600px){.home-care-report .hero{min-height:calc(100svh - 68px)}}
 .home-care-report{position:relative;isolation:isolate}[hidden]{display:none!important}button{font:inherit;cursor:pointer}button:focus-visible,[role=tabpanel]:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
 .reading-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a9ccae,#ead26b);box-shadow:0 0 12px #ead26b80;z-index:50;transform-origin:left;pointer-events:none}.cursor-glow{position:fixed;top:-220px;left:-220px;width:440px;height:440px;background:radial-gradient(circle,#ead26b10,transparent 68%);pointer-events:none;z-index:8;mix-blend-mode:screen}
 .hero{position:relative;isolation:isolate;overflow:hidden}.ambient-mesh{position:absolute;inset:-30px;z-index:-1;pointer-events:none}.ambient-mesh>div{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,#a9ccae25,transparent 65%),radial-gradient(#ead26b22 1px,transparent 1px);background-size:auto,25px 25px;animation:hc-drift 16s ease-in-out infinite alternate}@keyframes hc-drift{to{transform:translate3d(14px,10px,0) scale(1.03)}}

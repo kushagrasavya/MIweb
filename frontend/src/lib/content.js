@@ -185,13 +185,13 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
-    slug: "arginine-in-toothpaste",
+    slug: "home-care-2030",
     category: "FMCG",
-    topics: ["oral-care"],
-    cardTitle: "Arginine in toothpaste",
-    subtitle: "Oral care · What the science says",
-    bannerImg: "/images/arginine/asset-2.webp",
-    strip: "#b9cbb7",
+    topics: ["home-care"],
+    cardTitle: "What if the best innovations remove a step from cleaning?",
+    subtitle: "Home Care in 2030",
+    bannerImg: "/images/home-care-2030/hero.svg",
+    strip: "#ead26b",
   },
   {
     slug: "hadagumi-gummy-cleanser",
@@ -228,15 +228,6 @@ export const LAB_NOTES = [
     subtitle: "Deodorant Signals · Dove, Bioré & Sanex",
     bannerImg: "/images/deodorant/hero.svg",
     strip: "#f4d348",
-  },
-  {
-    slug: "fragrance-activation-technologies",
-    category: "FMCG",
-    topics: ["home-care"],
-    cardTitle: "When Should Your Laundry Release Its Fragrance?",
-    subtitle: "9 Fragrance Activation Technologies in Laundry Care",
-    bannerImg: "/images/fragrance/hero.svg",
-    strip: "#e8f6a7",
   },
   {
     slug: "emerging-scalp-care-technologies",
