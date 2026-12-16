@@ -73,6 +73,15 @@ function AppContent() {
   );
 }
 
+function NormalizePath() {
+  const location = useLocation();
+  const pathname = location.pathname.replace(/\/{2,}/g, "/");
+  if (pathname !== location.pathname) {
+    return <Navigate replace to={{ pathname, search: location.search, hash: location.hash }} />;
+  }
+  return <AppContent />;
+}
+
 export default function App() {
-  return <BrowserRouter><AppContent /></BrowserRouter>;
+  return <BrowserRouter><NormalizePath /></BrowserRouter>;
 }

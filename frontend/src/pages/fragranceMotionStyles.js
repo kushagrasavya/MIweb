@@ -32,4 +32,17 @@ export default `
 @media(max-width:590px){#technologies .grid{grid-template-columns:1fr}#technologies .mech{min-height:0}.top nav{justify-content:flex-start;gap:7px 13px}.top .wrap{min-height:0}.hero .wrap{padding-top:36px}.marquee-group article{width:235px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cursor-spotlight{display:none}.marquee-track{transform:none!important;width:100%}.marquee-group.suppliers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));width:100%;padding:0}.marquee-group article{width:auto}.marquee-copy,.marquee-window[aria-hidden],.marquee-control{display:none}.stack-stage{position:static;margin-bottom:16px}.hero-visual{transform:none!important}}
 @media print{.cursor-spotlight,.reading-progress,.ambient-mesh,.marquee-copy,.marquee-window[aria-hidden],.marquee-control{display:none}.marquee-track{transform:none!important;width:100%}.marquee-group.suppliers{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.marquee-group article{width:auto}.stack-stage{position:static;margin:12px 0}.stack-stage>div,.hero-visual{transform:none!important}}
+@media(prefers-reduced-motion:no-preference){
+.hero-visual svg g[fill="#d29124"] circle{transform-box:fill-box;transform-origin:center;animation:scent-rise 2.8s ease-in-out 3}
+.hero-visual svg g[fill="#d29124"] circle:nth-child(2n){animation-delay:.35s}
+.hero-visual svg g[fill="#d29124"] circle:nth-child(3n){animation-delay:.7s}
+@keyframes scent-rise{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(-9px) scale(.8);opacity:.55}}
+.journey button,.profile-switch button,.filters button{transition:transform .2s,box-shadow .2s,background .25s}
+.journey button:hover,.profile-switch button:hover,.filters button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #101a2e18}
+.journey button:active,.profile-switch button:active,.filters button:active{transform:translateY(0) scale(.98)}
+.retail-card .pack-image img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.retail-card:hover .pack-image img{transform:scale(1.06) rotate(-2deg)}
+.mechanism-details[open]>:not(summary){animation:detail-appear .35s ease-out}
+@keyframes detail-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
 `;

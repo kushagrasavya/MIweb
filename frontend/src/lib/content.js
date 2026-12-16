@@ -185,6 +185,15 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "arginine-in-toothpaste",
+    category: "FMCG",
+    topics: ["oral-care"],
+    cardTitle: "Can arginine do more than ease sensitivity?",
+    subtitle: "Oral care · Arginine research",
+    bannerImg: "/images/arginine-oral-care/asset-2.webp",
+    strip: "#a3ffd2",
+  },
+  {
     slug: "home-care-2030",
     category: "FMCG",
     topics: ["home-care"],

@@ -57,4 +57,49 @@ export default `
 .fragrance-report .profile-chart .profile-bands .is-active{fill:#e5edfb}
 .fragrance-report .profile-chart .profile-series text{stroke:#f7f9fd}
 .fragrance-report #rd .takeaway-grid .card h3,.fragrance-report #technologies .grid .card.mech h3{color:#fff}
+.fragrance-report .hero h1,.fragrance-report .hero h1 em{color:#F5F7FB}
+.fragrance-report .hero .eyebrow{color:#B9C8DF}
+.fragrance-report .hero .cta{background:#A8E9DB;border-color:#A8E9DB;color:#101A2E}
+.fragrance-report .hero .cta:hover{background:#baf0e5;border-color:#baf0e5;color:#101A2E}
+.fragrance-report .hero-visual svg text{fill:#B9C8DF}
+.fragrance-report .hero-visual svg>rect[fill="url(#delivery-card)"]{stroke:#8EA8CC66}
+.fragrance-report .hero-visual #delivery-weft stop,.fragrance-report .hero-visual #delivery-warp stop{stop-color:#8EA8CC}
+.fragrance-report .hero-visual #delivery-weft stop:first-child,.fragrance-report .hero-visual #delivery-warp stop:last-child{stop-color:#526b8f}
+.fragrance-report .hero-visual #delivery-woven path[stroke="#122521"]{stroke:#101A2E}
+.fragrance-report .hero-visual #delivery-woven path[stroke="#518475"],.fragrance-report .hero-visual #delivery-woven path[stroke="#bdedce"]{stroke:#8EA8CC}
+.fragrance-report .hero-visual #delivery-fabric rect{stroke:#8EA8CC}
+.fragrance-report .hero-visual #delivery-fabric rect[fill="#102622"]{fill:#405575}
+.fragrance-report .hero-visual #delivery-fabric path{stroke:#8EA8CC}
+.fragrance-report .hero-visual [fill="#8fb891"]{fill:#8EA8CC;stroke:#8EA8CC}
+.fragrance-report .hero-visual [stroke="#567d55"],.fragrance-report .hero-visual [stroke="#976111"],.fragrance-report .hero-visual [stroke="#7a6318"]{stroke:#8EA8CC}
+.fragrance-report .hero-visual #delivery-core stop,.fragrance-report .hero-visual #delivery-glow stop{stop-color:#A8E9DB}
+.fragrance-report .hero-visual [stroke="#e7f5a9"],.fragrance-report .hero-visual [stroke="#f6ffde"]{stroke:#A8E9DB}
+.fragrance-report .hero-visual [fill="#fff9bb"],.fragrance-report .hero-visual [fill="#d3e588"],.fragrance-report .hero-visual [fill="#d29124"]{fill:#A8E9DB}
+.fragrance-report .hero-visual [stroke="#925d15"]{stroke:#A8E9DB}
+.fragrance-report #technologies .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fragrance-report #technologies .grid .mech:nth-child(n){grid-column:auto}
+@media(max-width:850px){.fragrance-report #technologies .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.fragrance-report #technologies .grid{grid-template-columns:1fr}}
+.fragrance-report #benchmarks .pack-image{background:#f8efe0;isolation:isolate}
+.fragrance-report #benchmarks .pack-image img{background:transparent;mix-blend-mode:multiply}
+.fragrance-report #benchmarks .pack-owner{height:48px;min-height:48px;display:flex;align-items:center;overflow:hidden}
+.fragrance-report #benchmarks .retail-owner-logo{height:40px;width:64px;max-width:none;object-fit:contain;object-position:left center}
+.fragrance-report #benchmarks .retail-owner-logo[alt="Unilever"]{height:70px;width:70px;max-width:none;margin-left:-8px}
+.fragrance-report #journey .wear-key-insight{display:block;font-size:clamp(1.4rem,2.2vw,2rem);font-weight:800;line-height:1.2;letter-spacing:-.025em;color:#003ca6;border-left:4px solid #003ca6;padding:10px 0 10px 18px}
+.fragrance-report #journey [data-note]:has(.wear-key-insight){grid-template-columns:1fr;gap:16px;background:#e3ebe8;padding:24px}
+.fragrance-report #journey .journey-note[data-note]{display:grid;grid-template-columns:1fr;gap:12px;padding:clamp(24px,3vw,38px);background:#101A2E;border:1px solid #8EA8CC55;border-left:5px solid #A8E9DB;border-radius:18px;box-shadow:0 10px 28px #101a2e12}
+.fragrance-report #journey .journey-note .journey-insight-label{color:#A8E9DB;font-family:'DM Mono',monospace;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.fragrance-report #journey .journey-note>strong{color:#F5F7FB;display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.2;font-weight:800;letter-spacing:-.025em;border:0;padding:0;max-width:38ch}
+.fragrance-report #journey .journey-note>p{color:#B9C8DF;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.6;max-width:90ch;margin:0}
+
+.fragrance-report .decision-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.fragrance-report .decision-cards .decision-card{display:flex;flex-direction:column;gap:24px;min-width:0;margin:0;padding:26px;border-radius:18px;border-top:4px solid #003ca6}
+.fragrance-report .decision-card-header{display:flex;flex-direction:column;gap:6px;padding-bottom:20px;border-bottom:1px solid #b9c8df}
+.fragrance-report .decision-card-header>span{font-size:.9rem}
+.fragrance-report .decision-card-header>strong{font-size:1.4rem;line-height:1.25;color:#003ca6}
+.fragrance-report .decision-cards .decision-summary{border:0;padding:0}
+.fragrance-report .decision-cards .decision-summary h3{font-size:1.5rem;line-height:1.25}
+.fragrance-report .decision-cards .decision-test{border:0;border-top:1px solid #b9c8df;padding:20px 0 0;margin-top:auto}
+.fragrance-report .decision-cards .decision-flow{flex-wrap:wrap;gap:6px}
+@media(max-width:900px){.fragrance-report .decision-cards{grid-template-columns:1fr}}
 `;

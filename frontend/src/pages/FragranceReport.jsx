@@ -123,7 +123,7 @@ function ReportContent() {
     if (typeof node === 'string') return node;
     const p = { ...node.props }, cls = p.className || '';
     if (has(node, 'contact-logo')) return <img key={key} className="contact-logo" src="/images/Minnerva_Logo.png" alt="Minnerva Innov" width="2284" height="991" />;
-    const isProfileChart = preserveChartColors || has(node, 'profile-chart');
+    const isProfileChart = preserveChartColors || has(node, 'profile-chart') || has(node, 'hero-visual');
     if (!isProfileChart) for (const color of ['fill', 'stroke', 'stopColor']) if (p[color]) p[color] = illustrationColor(p[color]);
     let children = node.children.map((child, i) => render(child, `${key}-${i}`, cls, isProfileChart));
     if (has(node, 'brand')) {
@@ -134,7 +134,10 @@ function ReportContent() {
     if (has(node, 'mech')) p.hidden = filter !== 'all' && !p['data-group'].split(' ').includes(filter);
     if (p.id === 'filter-status') children = `${countTechnologies(content, filter)} technologies shown`;
     if (p['data-stage'] !== undefined) { p['aria-pressed'] = stage === p['data-stage']; p.onClick = () => setStage(p['data-stage']); }
-    if (p['data-note'] !== undefined) p.hidden = stage !== p['data-note'];
+    if (p['data-note'] !== undefined) {
+      p.hidden = stage !== p['data-note'];
+      children.unshift(<span key="insight-label" className="journey-insight-label">Key insight</span>);
+    }
     if (p['data-chart-stage'] !== undefined) p.className = stage === p['data-chart-stage'] ? 'is-active' : '';
     if (p.role === 'tab') {
       const name = p.id.replace('decision-tab-', '');
@@ -161,7 +164,7 @@ function ReportContent() {
         : title.includes('Supplier') ? ['sun', 'light', false]
         : title.includes('Shifts') ? ['scientist', 'chemical', false]
         : title.includes('Takeaways') ? ['capsule', 'capsule', false] : null;
-      if (companion) return <div key={key} className="character-heading">{createElement(node.tag, p, children)}<FragranceCharacter kind={companion[0]} reaction={companion[1]} light={companion[2]} /></div>;
+      if (companion) return <motion.div key={key} className="character-heading" initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .65, ease: 'easeOut' }}>{createElement(node.tag, p, children)}<FragranceCharacter kind={companion[0]} reaction={companion[1]} light={companion[2]} /></motion.div>;
     }
     if (has(node, 'hero-actions')) children.push(<FragranceCharacter key="hero-buddy" kind="bottle" reaction="hello" />);
     if (has(node, 'profile-head')) children.push(<FragranceCharacter key="chart-buddy" kind="scientist" reaction={profile} light />);
@@ -175,9 +178,11 @@ function ReportContent() {
         if (typeof child !== 'string' && (child.tag === 'p' || has(child, 'mini'))) description.push(children[i]);
         else primary.push(children[i]);
       });
-      return <TiltCard key={key} {...p}><div className="card-companion"><FragranceCharacter kind={['capsule','sun','scientist','bottle'][index % 4]} variant={index} reaction={`card-${index}`} /></div>{primary}<details className="mechanism-details"><summary>How it works &amp; sources</summary>{description}</details></TiltCard>;
+      return <TiltCard key={key} {...p} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .55, delay: (index % 3) * .09, ease: 'easeOut' }}><div className="card-companion"><FragranceCharacter kind={['capsule','sun','scientist','bottle'][index % 4]} variant={index} reaction={`card-${index}`} /></div>{primary}<details className="mechanism-details"><summary>How it works &amp; sources</summary>{description}</details></TiltCard>;
     }
-    if (node.tag === 'path' && parent.includes('profile-series') && p.fill === 'none') return <motion.path key={key} {...p} initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: 'easeInOut' }} />;
+    if (node.tag === 'path' && parent.includes('profile-series') && p.fill === 'none') return <motion.path key={`${key}-${profile}`} {...p} initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: 'easeInOut' }} />;
+    if (has(node, 'journey-note')) return <motion.div key={`${key}-${stage}`} {...p} initial={reduced ? false : { opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .35 }}>{children}</motion.div>;
+    if (has(node, 'retail-card')) return <motion.article key={key} {...p} initial={reduced ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} whileHover={reduced ? {} : { y: -6 }} transition={{ duration: .3 }}>{children}</motion.article>;
     if (has(node, 'suppliers')) return <div key={key} className="suppliers supplier-strip" role="region" aria-label="Supplier platforms" tabIndex={0}>{children}</div>;
     if (has(node, 'takeaway-grid')) children = node.children.filter(child => typeof child !== 'string').map((child, i) => <StackCard key={i} index={i}>{render(child, `${key}-stack-${i}`)}</StackCard>);
     if (['img','br','hr','input','wbr'].includes(node.tag)) return createElement(node.tag, { ...p, key });
