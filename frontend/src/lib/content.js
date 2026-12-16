@@ -185,6 +185,15 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "fragrance-activation-technologies",
+    category: "FMCG",
+    topics: ["home-care"],
+    cardTitle: "9 Fragrance Activation Technologies in Laundry Care",
+    subtitle: "Home care · Fragrance activation",
+    bannerImg: "/images/fragrance-updated/asset-1.webp",
+    strip: "#a8e9db",
+  },
+  {
     slug: "arginine-in-toothpaste",
     category: "FMCG",
     topics: ["oral-care"],
@@ -192,15 +201,6 @@ export const LAB_NOTES = [
     subtitle: "Oral care · Arginine research",
     bannerImg: "/images/arginine-oral-care/asset-2.webp",
     strip: "#a3ffd2",
-  },
-  {
-    slug: "home-care-2030",
-    category: "FMCG",
-    topics: ["home-care"],
-    cardTitle: "What if the best innovations remove a step from cleaning?",
-    subtitle: "Home Care in 2030",
-    bannerImg: "/images/home-care-2030/hero.svg",
-    strip: "#ead26b",
   },
   {
     slug: "hadagumi-gummy-cleanser",
