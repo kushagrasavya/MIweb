@@ -157,12 +157,12 @@ function ReportContent() {
     if (node.tag === 'h1') return <h1 key={key} {...p} aria-label={textOf(node)}><span aria-hidden="true">{node.children.map((child, i) => masked(child, `word-${i}`))}</span></h1>;
     if (node.tag === 'h2' && p.id !== 'contact-title') {
       const title = textOf(node);
-      const companion = title.includes('Trigger') ? ['scientist', decision, true]
-        : title.includes('Stages') ? ['bottle', stage, true]
-        : title.includes('9 ways') ? ['capsule', filter, false]
-        : title.includes('Market') ? ['bottle', 'hello', true]
+      const companion = title.includes('What to Test') ? ['scientist', decision, true]
+        : title.includes('When Shoppers') ? ['bottle', stage, true]
+        : title.includes('9 Ways') ? ['capsule', filter, false]
+        : title.includes('Retail Products') ? ['bottle', 'hello', true]
         : title.includes('Supplier') ? ['sun', 'light', false]
-        : title.includes('Shifts') ? ['scientist', 'chemical', false]
+        : title.includes('Emerging technologies') ? ['scientist', 'chemical', false]
         : title.includes('Takeaways') ? ['capsule', 'capsule', false] : null;
       if (companion) return <motion.div key={key} className="character-heading" initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .65, ease: 'easeOut' }}>{createElement(node.tag, p, children)}<FragranceCharacter kind={companion[0]} reaction={companion[1]} light={companion[2]} /></motion.div>;
     }
