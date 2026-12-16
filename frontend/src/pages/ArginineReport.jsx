@@ -67,7 +67,7 @@ function Report(){
   if(n.tag==='section')section=p.id||'';
   if(has(n,'cavity-table'))return <React.Fragment key={key}><CavityCharts/><details className="fact"><summary>View the trial data table</summary>{createElement(n.tag,p,...n.children.map((c,i)=>render(c,`${key}-${i}`,'',section)))}</details></React.Fragment>;
   if(has(n,'tile')&&section==='sensitivity')return <article key={key} {...n.props}><TrialVisual people={n.children.some(c=>typeof c!=='string'&&has(c,'number')&&c.children.join('')==='120')}/>{n.children.map((c,i)=>render(c,`${key}-${i}`,'',section))}</article>;
-  if(has(n,'tile')&&['rd','safety'].includes(section))return <article key={key} {...n.props}><EvidenceIcon kind={section==='safety'?'shield':'target'}/>{n.children.map((c,i)=>render(c,`${key}-${i}`,'',section))}</article>;
+  if(has(n,'tile')&&section==='safety')return <article key={key} {...n.props}><EvidenceIcon kind={section==='safety'?'shield':'target'}/>{n.children.map((c,i)=>render(c,`${key}-${i}`,'',section))}</article>;
   if(has(n,'number')||(parent==='stat'&&['b','strong'].includes(n.tag)))return <ScrollNumber key={key} tag={n.tag} attributes={n.props} value={n.children.filter(c=>typeof c==='string').join('')}/>;
   if(parent==='contents'&&n.tag==='a')p['aria-current']=p.href===`#${active}`?'location':undefined;
   if(has(n,'study'))p['data-highlight']=compare;
