@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import content from './arginineOralContent';
 import styles from './arginineOralStyles';
 import './ArginineReport.css';
-import { CavityCharts, TrialVisual, EvidenceIcon, infographicStyles } from './ArginineInfographics';
+import { CavityCharts, infographicStyles } from './ArginineInfographics';
 const layout=`
 .arginine-report{min-height:100svh;--page-gutter:clamp(24px,5vw,96px)}.wrap{width:calc(100% - var(--page-gutter));max-width:none}
 .cover{margin-top:0}#article>.cover .page-body{min-height:calc(100svh - 180px);padding:clamp(28px,5vw,80px);justify-content:center}
@@ -29,7 +29,13 @@ const layout=`
 @keyframes metric-glow{0%{text-shadow:0 0 0 transparent}40%{text-shadow:0 0 26px #a3ffd260}100%{text-shadow:0 0 0 transparent}}
 .cover h1{animation:hero-enter .9s cubic-bezier(.2,.7,.2,1) both}.cover .start{animation:hero-enter .9s .18s both;transition:transform .25s,box-shadow .25s}.cover .start:hover{transform:translateY(-3px);box-shadow:0 8px 30px #a3ffd230}
 @keyframes hero-enter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}}
+
+#article>.cover .page-body{min-height:calc(100svh - var(--header-height,100px) - 16px);padding:clamp(24px,4vh,48px) clamp(24px,4vw,64px);gap:24px;justify-content:center}
+#article .cover h1{font-size:clamp(2.6rem,min(5.8vw,10.5svh),6.5rem);line-height:1.03;max-width:13ch;text-wrap:balance}
+#article .cover .start{flex-shrink:0;margin-top:0}
+@media(max-width:700px){#article>.cover .page-body{padding:24px;justify-content:center;gap:24px}#article .cover h1{font-size:clamp(2.4rem,min(10vw,8svh),4rem);max-width:13ch}}
 @media(prefers-reduced-motion:reduce){.contents a{transition:none}}`;
 const has=(n,c)=>(n.props.className||'').split(' ').includes(c);
 function ScrollNumber({tag,attributes,value}){
@@ -55,7 +61,7 @@ function Report(){
   const nav=el.querySelector('.mast'),sections=[...el.querySelectorAll('.page[id]')];let frame=0;
   const track=()=>{frame=0;let current='';for(const sec of sections)if(sec.getBoundingClientRect().top<=nav.getBoundingClientRect().height+32)current=sec.id;setActive(current);};
   const scroll=()=>{if(!frame)frame=requestAnimationFrame(track);};
-  const resize=new ResizeObserver(()=>{el.style.setProperty('--nav-height',`${nav.getBoundingClientRect().height+20}px`);scroll();});resize.observe(nav);window.addEventListener('scroll',scroll,{passive:true});
+  const resize=new ResizeObserver(()=>{el.style.setProperty('--nav-height',`${nav.getBoundingClientRect().height+20}px`);el.style.setProperty('--header-height',`${nav.getBoundingClientRect().height}px`);scroll();});resize.observe(nav);window.addEventListener('scroll',scroll,{passive:true});
   const jump=id=>{const target=el.querySelector(id);if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-nav.getBoundingClientRect().height-20,behavior:media.matches?'instant':'smooth'});};
   const click=e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2||!el.querySelector(id))return;e.preventDefault();history.replaceState(null,'',id);jump(id);};
   el.addEventListener('click',click);if(window.location.hash)requestAnimationFrame(()=>jump(window.location.hash));else window.scrollTo(0,0);track();
@@ -66,8 +72,6 @@ function Report(){
   if(typeof n==='string')return n;const p={...n.props,key};
   if(n.tag==='section')section=p.id||'';
   if(has(n,'cavity-table'))return <React.Fragment key={key}><CavityCharts/><details className="fact"><summary>View the trial data table</summary>{createElement(n.tag,p,...n.children.map((c,i)=>render(c,`${key}-${i}`,'',section)))}</details></React.Fragment>;
-  if(has(n,'tile')&&section==='sensitivity')return <article key={key} {...n.props}><TrialVisual people={n.children.some(c=>typeof c!=='string'&&has(c,'number')&&c.children.join('')==='120')}/>{n.children.map((c,i)=>render(c,`${key}-${i}`,'',section))}</article>;
-  if(has(n,'tile')&&section==='safety')return <article key={key} {...n.props}><EvidenceIcon kind={section==='safety'?'shield':'target'}/>{n.children.map((c,i)=>render(c,`${key}-${i}`,'',section))}</article>;
   if(has(n,'number')||(parent==='stat'&&['b','strong'].includes(n.tag)))return <ScrollNumber key={key} tag={n.tag} attributes={n.props} value={n.children.filter(c=>typeof c==='string').join('')}/>;
   if(parent==='contents'&&n.tag==='a')p['aria-current']=p.href===`#${active}`?'location':undefined;
   if(has(n,'study'))p['data-highlight']=compare;
