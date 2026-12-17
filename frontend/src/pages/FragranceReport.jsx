@@ -11,13 +11,6 @@ import FragranceCharacter from './FragranceCharacters';
 const spring = { stiffness: 120, damping: 20 };
 const textOf = node => typeof node === 'string' ? node : node.children.map(textOf).join('');
 const has = (node, name) => (node.props.className || '').split(' ').includes(name);
-const illustrationColor = value => {
-  if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) return value;
-  const rgb = value.slice(1).match(/../g).map(n => parseInt(n, 16));
-  const brightness = rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
-  return brightness > 220 ? '#f8efe0' : brightness > 160 ? '#e2ab2d' : brightness > 95 ? '#e2ab2d' : brightness > 55 ? '#003ca6' : '#14274c';
-};
-
 export function TiltCard({ children, ...props }) {
   const reduced = useReducedMotion();
   const rx = useSpring(0, spring), ry = useSpring(0, spring);

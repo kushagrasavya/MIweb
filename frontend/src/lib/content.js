@@ -185,12 +185,21 @@ export const CASE_STUDIES = [
 
 export const LAB_NOTES = [
   {
+    slug: "home-care-2030",
+    category: "FMCG",
+    topics: ["home-care"],
+    cardTitle: "Which cleaning step can shoppers skip and still get the results they expect?",
+    subtitle: "Home Care in 2030",
+    bannerImg: "/images/home-care-2030/hero.svg",
+    strip: "#ead26b",
+  },
+  {
     slug: "fragrance-activation-technologies",
     category: "FMCG",
     topics: ["home-care"],
     cardTitle: "9 Fragrance Activation Technologies in Laundry Care",
     subtitle: "Home care · Fragrance activation",
-    bannerImg: "/images/fragrance-updated/asset-1.webp",
+    bannerImg: "/images/fragrance-updated/cover.svg",
     strip: "#a8e9db",
   },
   {

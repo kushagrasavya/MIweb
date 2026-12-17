@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 600">
+<title>Fragrance capsules rising from woven fabric</title>
+<defs>
+ <radialGradient id="sky" cx=".65" cy=".54" r=".75"><stop stop-color="#367b92"/><stop offset=".56" stop-color="#112c49"/><stop offset="1" stop-color="#090e20"/></radialGradient>
+ <linearGradient id="silk" x2=".2" y2="1"><stop stop-color="#bafff4"/><stop offset=".14" stop-color="#4cbec8"/><stop offset=".44" stop-color="#225477"/><stop offset=".76" stop-color="#101936"/><stop offset="1" stop-color="#070c21"/></linearGradient>
+ <radialGradient id="glass" cx=".49" cy=".44" r=".56"><stop stop-color="#89eeff" stop-opacity=".12"/><stop offset=".6" stop-color="#133251" stop-opacity=".6"/><stop offset=".84" stop-color="#5d94bd"/><stop offset=".94" stop-color="#a7fff0"/><stop offset="1" stop-color="#426787"/></radialGradient>
+ <radialGradient id="oil" cx=".34" cy=".22" r=".8"><stop stop-color="#fffde3"/><stop offset=".3" stop-color="#ffdb85"/><stop offset=".78" stop-color="#e78a49"/><stop offset="1" stop-color="#ffcb90"/></radialGradient>
+ <pattern id="thread" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 2H8M2 0V8" stroke="#cdfaff" opacity=".5" fill="none"/></pattern>
+ <g id="bead">
+ <circle r="100" fill="url(#glass)" stroke="#a4fbed" stroke-width="1.6"/>
+ <circle cy="8" r="65" fill="url(#oil)"/>
+ <path d="M-82-26Q-65-85-6-87" stroke="white" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <ellipse cx="-37" cy="-33" rx="15" ry="7" transform="rotate(-36 -37 -33)" fill="white" opacity=".85"/>
+ <path d="M34 82Q75 65 86 25" stroke="white" stroke-width="3" fill="none"/>
+ </g>
+ <path id="fold" d="M-30 377 C210 160 335 530 565 337 Q710 209 830 291 V700 H-30Z"/>
+ <g id="cloth"><use xlink:href="#fold" fill="url(#silk)" stroke="#befff7" stroke-width="3"/><use xlink:href="#fold" fill="url(#thread)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V600H0Z"/>
+<g fill="none" stroke="#bafff5" opacity=".32">
+ <path d="M50 345C100 65 517 338 659 49"/><path d="M68 355C105 87 520 358 695 60"/>
+ <path d="M104 360C200 200 559 307 706 117" stroke-dasharray="2 11" stroke-width="3"/>
+</g>
+<use xlink:href="#cloth"/>
+<use xlink:href="#bead" transform="translate(397 277) scale(1.13)"/>
+<use xlink:href="#bead" transform="translate(558 143) scale(.45)"/>
+<use xlink:href="#bead" transform="translate(228 182) scale(.32)"/>
+<use xlink:href="#bead" transform="translate(602 261) scale(.2)"/>
+<g fill="#ffe0a7"><circle cx="308" cy="117" r="7"/><circle cx="482" cy="106" r="4"/><circle cx="530" cy="240" r="6"/><circle cx="264" cy="267" r="5"/><circle cx="660" cy="163" r="7"/><circle cx="434" cy="142" r="3"/><circle cx="161" cy="227" r="4"/></g>
+<use xlink:href="#cloth" transform="translate(800 83) scale(-1 1)"/>
+<use xlink:href="#cloth" transform="translate(0 185)"/>
+</svg>
